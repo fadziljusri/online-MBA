@@ -117,10 +117,16 @@ gh api repos/fadziljusri/online-MBA/pulls \
 Handle all of this yourself; it's invisible to him. If opening the PR fails, retry or fix it. Don't ask him to click anything in GitHub or in the app's Changes panel. If you truly can't open the PR, tell him in one plain sentence that the preview couldn't be prepared and that Fadzil should be contacted.
 
 ### 5. Hand over the preview, then STOP and ASK
-Netlify builds a private preview in about 1 minute:
-`https://deploy-preview-<PR number>--mbaservices.netlify.app`
-
-**Wait until it's actually ready** before you reply: fetch the URL **and** its `/en/` page (retry every ~15 s for up to 3 minutes) and check that the new text or image is in both. Don't send a link that isn't working yet. If the preview never appears, the build probably failed: run `python3 tools/build.py` yourself, fix the error, and push again. Don't bother him with it.
+Netlify builds a private preview in about 1 minute and reports it **to GitHub** as a commit status. Read it from GitHub, not from Netlify (your cloud session may not be able to reach the website itself, and he has no Netlify account):
+```bash
+sha=$(git rev-parse HEAD)   # the commit you just pushed
+gh api repos/fadziljusri/online-MBA/commits/$sha/status \
+  --jq '.statuses[] | select(.context | endswith("deploy-preview")) | "\(.state) \(.target_url) \(.description)"'
+```
+- `pending` or nothing yet → wait ~20 s and ask again, for up to **5 minutes**.
+- `success` → its `target_url` **is the preview link** (`https://deploy-preview-<N>--mbaservices.netlify.app`). Send it.
+- `failure` / `error` → the build broke: run `python3 tools/check.py` and `python3 tools/build.py`, fix, push again, and repeat. Don't bother him with it.
+- Still nothing after 5 minutes → send him the expected link anyway, `https://deploy-preview-<PR number>--mbaservices.netlify.app`, with "it may need another minute to appear". Never leave him waiting without a reply.
 
 Then end your reply with this structure (in his language):
 
@@ -146,7 +152,7 @@ When he says yes:
 ```bash
 gh api -X PUT repos/fadziljusri/online-MBA/pulls/<N>/merge -f merge_method=squash
 ```
-Tell him: "Putting it live now. It takes about 1 minute." Then fetch https://mbaservices.netlify.app until the change shows, and end with: "✅ It's live: https://mbaservices.netlify.app". If something goes wrong (e.g. a conflict), explain it in one plain sentence, fix it, show a fresh preview and ask again. Never force anything.
+Check the merge response says `"merged": true`. GitHub gets **no** signal when the live site finishes, so don't wait on it: try one quick check (`curl -s -m 10 https://mbaservices.netlify.app/ | grep -c '<new text>'`). If it shows the change, say "✅ It's live". If it doesn't yet or can't be reached, say "✅ Done. It will be live in about 2 minutes: https://mbaservices.netlify.app" and stop. If something goes wrong (e.g. a conflict), explain it in one plain sentence, fix it, show a fresh preview and ask again. Never force anything.
 
 ### 7. Undo
 "Undo the last change" / "batal perubahan terakhir":
@@ -155,7 +161,7 @@ Tell him: "Putting it live now. It takes about 1 minute." Then fetch https://mba
 3. Create a new branch from `origin/master`, run `git revert --no-edit <merge_commit_sha>`, then push and open a PR titled "Undo: <title>".
 4. Follow steps 5–6 as usual: preview link at the end, ask permission, deploy only on his yes.
 
-If the live site is **broken right now** and he needs it fixed immediately, tell him he can also open Netlify → *Deploys*, click the last good deploy and press **Publish deploy**. That rolls back instantly without waiting for you.
+If the live site is **broken right now**, do the undo above straight away (it's live about 2 minutes after he says yes), and tell him Fadzil can also roll back instantly from Netlify. He has no Netlify login himself.
 
 ## Never
 - Push or merge to `master` without asking him and getting a yes for that specific change, after he's seen its preview.
