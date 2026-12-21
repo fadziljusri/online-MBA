@@ -58,6 +58,8 @@ Write the way you'd brief a person. BM or English both work. Examples:
 
 For anything bigger than a quick fix (a new section, a new page, an idea to get more enquiries), Claude first replies with a **short plan in plain words**, including a recommendation, and asks "Shall I go ahead?". It may also suggest a better way if your idea could slow the site down or put visitors off. You decide.
 
+For a **redesign, a new section or a new page**, Claude works like a design studio: first it shows you **the words** (what each part of the page will say, in BM and English) for your OK, then it describes **the design** in plain words, and only then builds it and sends the preview link.
+
 Claude will:
 1. make the change in **both English and BM**. If you only gave one language, it writes the other and shows it to you to check.
 2. run its checks: both languages complete, nothing broken, Google tags correct, images small enough for phones, and no hype or AI-sounding wording.

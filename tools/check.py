@@ -30,7 +30,7 @@ import build  # noqa: E402
 
 ROOT = build.ROOT
 SRC = build.SRC
-BANNED = os.path.join(ROOT, ".claude", "skills", "writing-style", "banned-phrases.txt")
+BANNED = os.path.join(ROOT, ".claude", "skills", "brand-guidelines", "banned-phrases.txt")
 
 VOID = build.VOID
 AUTO_CLOSE = {"p", "li", "dt", "dd", "option"}

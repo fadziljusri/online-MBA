@@ -14,6 +14,8 @@ Goal: when a working Malaysian searches for an MBA they can do without a degree,
 - Enquiry source tracking without trackers: links with `?src=…` (or `utm_source`) are saved with each enquiry in Netlify Forms (field `source`).
 - `python3 tools/check.py` enforces most of the rules below automatically.
 
+For a full SEO audit, also read `.claude/vendor/marketingskills/seo-audit/SKILL.md` (and only the reference you need: `title-tags.md`, `international-seo.md` for hreflang, `on-page-and-content.md`, `technical-seo.md`). Report findings in plain words.
+
 ## Per-change gate (check whenever you touch these)
 **Titles & descriptions** (`<title lang>` / `<meta lang name="description">`, one per language)
 - Title 30–65 characters, the main search phrase near the front, brand last: `MBA Online 12 Bulan, Diiktiraf MQA | Modular MBA`.

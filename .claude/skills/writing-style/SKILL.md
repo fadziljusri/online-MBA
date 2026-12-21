@@ -5,6 +5,8 @@ description: Use whenever you write, rewrite, translate or review ANY visible te
 
 # Writing style: sound like a real person, not a brochure
 
+The ideal visitor, proof points and single call to action are defined in `.claude/skills/brand-guidelines/SKILL.md`; extra anti-AI-tell rules are in section A of `.claude/vendor/DIGEST.md`.
+
 **Who reads this site:** working Malaysian adults, often 30+, many without a degree, thinking about an MBA for promotion, a career change, or a qualification they missed out on. They're careful with money, they've seen plenty of education scams and hard selling, and most read on their phones in BM.
 
 **Who is talking:** Dr. Faizal's team: people who have personally guided real students to graduation. Warm, direct, practical. Like a senior colleague explaining the options over teh tarik, not a marketing agency.
@@ -30,7 +32,7 @@ description: Use whenever you write, rewrite, translate or review ANY visible te
 8. **Buttons say what happens:** "Semak kelayakan saya" / "Check if I qualify", "Teruskan di WhatsApp". Never "Klik di sini" / "Click here" / "Submit" / "Learn more".
 
 ## Patterns to cut (both languages)
-`banned-phrases.txt` (next to this file) is checked automatically by `python3 tools/check.py`. Beyond single words, cut these shapes:
+`.claude/skills/brand-guidelines/banned-phrases.txt` (the one list for the repo) is checked automatically by `python3 tools/check.py`. Beyond single words, cut these shapes:
 - **Binary contrasts:** "It's not just X, it's Y" / "Bukan sekadar X, tetapi Y". Say Y.
 - **Hype openers:** "In today's fast-paced world…" / "Dalam dunia yang serba pantas…" / "Era globalisasi ini…". Start with the point.
 - **Faux-insight setups:** "What most people don't know…" / "Ramai yang tidak tahu…". Just state the fact.

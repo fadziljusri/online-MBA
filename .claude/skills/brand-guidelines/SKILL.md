@@ -1,0 +1,63 @@
+---
+name: brand-guidelines
+description: The Modular MBA brand rules. Exact colours, fonts, sizes, corners, shadows, spacing and motion; voice and banned words; who the site is for (ICP); the verified proof points; and the single call to action every page drives to. Read before ANY design, layout, copy or new-page work on the website, and treat it as PRODUCT.md + DESIGN.md for any design playbook.
+---
+
+# Brand guidelines: Modular MBA
+
+These are hard rules. Every other skill and every vendored playbook (`.claude/vendor/`) must follow them; where they disagree, **this file wins**. Change these rules only when the owner asks, and then update this file in the same change.
+
+## 1. Conversion goal (what every page is for)
+- **Ideal visitor (ICP):** a working Malaysian adult, usually **30+**, often in a supervisory or technical role, many **without a degree** (STPM, diploma, DKM, matriculation, SPM), who wants an MBA for promotion, credibility or a second chance. Careful with money (asks about **KWSP/EPF**), wary of scams and hard selling, short on time, and **reads on a phone, mostly in BM**.
+- **Their three questions, in order:** *Is this real and recognised?* → *Can someone like me get in, and can I afford it?* → *What do I do next?*
+- **The single call to action:** message on **WhatsApp** via **"Semak kelayakan saya" / "Check if I qualify"**, which goes to the `#ask` form, opens WhatsApp with a pre-written message, and saves a copy in Netlify Forms. Every section either builds trust or moves toward this action. Never add a competing primary action (newsletter, brochure download, calendar booking) without an approved plan.
+- **Primary proof points (verified: use them, never inflate them):**
+
+| Proof | Source | Where it's shown |
+|---|---|---|
+| MQA-accredited **Master of Business Administration**, **MQF Level 7**, ref **MQA/FA10022**, open and distance learning, provider **Universiti Geomatika Malaysia** | MQA register (linked on the page) | proof band, structured data |
+| Graduates of the **18th UGM Convocation, 2026** with names, photos and their own words | the graduates themselves | `#graduan` |
+| **Peter Boon**, Best Student Award, MBA (ODL) | award list image | featured story + pop-up |
+| **Prakash**: APEL appeal accepted by MQA (1 Oct 2024) | MQA letter image (MyKad redacted) | featured story + pop-up |
+| **RM1,250/module + RM1,000 registration = RM16,000**, EPF withdrawal subject to KWSP approval | owner | hero, proof band, fees, FAQ, JSON-LD |
+| Intake every month on the **second Saturday** | owner | hero, fees, how-to-start |
+| "Recognised by **JPA**" | **unverified**: keep or remove only on the owner's word with a source | 5 reasons list |
+
+## 2. Voice
+- Warm, direct, practical: a senior colleague who has walked many students to graduation, not an agency. Specific facts over adjectives. Short sentences. Natural Malaysian BM (the main page) with the code-switching people really use (MBA, APEL, intake, assignment). Full rules: `.claude/skills/writing-style/SKILL.md`.
+- **Banned words and clichés:** `banned-phrases.txt` (next to this file) is the single list for the whole repo and is checked automatically by `python3 tools/check.py`. It includes the corporate buzzwords (streamline, elevate, seamless, next-gen, unlock, empower, world-class…) and the BM equivalents (bukan sekadar, transformasi, peluang keemasan, dijamin…). No em dashes in site copy. No fake urgency, no guarantees, no invented numbers.
+
+## 3. Visual tokens (exact values: use the CSS variables, never new hex codes)
+**Colour**
+| Token | Hex | Use |
+|---|---|---|
+| `--ink` | `#140309` | text; darkest band (the form section) |
+| `--deep` | `#3c0e1e` | hero and dark feature bands |
+| `--wine` | `#6d1f33` | accents, links, active states, big numbers on light backgrounds |
+| `--gold` | `#d4a05f` | highlights on dark, key words in headlines, focus ring, progress |
+| `--soft` | `#66494f` | secondary text (≥4.5:1 on white and on `--tint`) |
+| `--tint` | `#f8f1e7` | alternate section background, cards |
+| `--line` | `#e6d8c9` | borders and dividers |
+| `--paper` | `#ffffff` | main background |
+| WhatsApp green | `#25d366` (hover `#4be083`) | **only** WhatsApp action buttons (`.btn`), nothing else |
+
+No other colours, gradients only as subtle depth in dark bands using the palette (as in the hero), no purple/neon, no glow.
+
+**Typography**
+- **Body:** Instrument Sans (self-hosted variable woff2, weights 400–700, width 75–100%), 17px / 1.6, `--soft` for secondary text.
+- **Display:** *(chosen in the 2026-12 redesign; see the "Display face" line below once set)*. Headlines condensed and tight (`letter-spacing:-.02em`), large numbers very condensed.
+- Display face: **TBD**
+- Fluid scale with `clamp()`: h1 `2.35–4rem`, h2 `1.75–2.6rem`, h3 `1.1–1.3rem`, big numbers `2.1–4.8rem`. At most **2 font families** on the page, both self-hosted with their OFL licence in `site/fonts/`.
+
+**Shape, depth, space, motion**
+- **Radius:** 8–10px controls · 12–16px cards and media · **pill (999px) only** for chips, toggles and the floating CTA.
+- **Shadows (max 2 levels):** card lift `0 24px 60px -28px #000c` (dark backgrounds only) · floating `0 16px 36px -10px #140309a6`. Nothing else; prefer borders (`--line`).
+- **Spacing:** section padding `var(--gap)` = `clamp(56px, 9vw, 104px)`; content width `.wrap` max 1120px; component gaps from 8 / 12 / 16 / 20 / 24 / 32 / 48.
+- **Motion:** animate only `opacity` and `transform`, ≤400ms, easing `cubic-bezier(.2,.8,.2,1)`. Everything inside `prefers-reduced-motion: no-preference`; content visible if animations never run. Never animate an ancestor of the video player (it breaks the mini player).
+- **Imagery:** real photos only (graduates, lecturers, documents), uncropped convocation photos, WebP/JPEG under the size budget. No stock photos, no AI-generated people, no clip-art icons, no emoji as decoration.
+
+## 4. Page rules
+- One `<h1>` per page; every section answers one of the visitor's three questions; the WhatsApp action is reachable from every screen (hero button, end-of-graduates button, floating button, form).
+- Bilingual: every visible text in `lang="en"` / `lang="ms"` pairs; BM is the default page `/`, English is `/en/`.
+- Proof sits next to the claim (MQA register link, award list, appeal letter).
+- Speed budget and SEO rules: `.claude/skills/seo-performance/SKILL.md`. Quality bar and "wow" ideas: `.claude/skills/site-review/design-guide.md`.

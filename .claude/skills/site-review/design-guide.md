@@ -13,13 +13,8 @@ The owner's standard: **the site should look amazing and have impact, not just a
 
 Before proposing or building any layout, ask yourself: *would a top design studio be proud to show this section in its portfolio, and would a 35-year-old supervisor reading on a phone on the LRT understand it in 5 seconds?* Both must be yes.
 
-## The current design system (reuse it, don't invent a second one)
-- **Colours** (CSS variables in `:root`): `--deep #3c0e1e` (hero/dark sections), `--wine #6d1f33` (accents, links, active states), `--gold #d4a05f` (highlights on dark, focus ring), `--ink #140309` (text, darkest sections), `--soft #66494f` (secondary text), `--tint #f8f1e7` (alternate section background), `--line #e6d8c9` (borders), `#fff`. **WhatsApp green `#25d366` is reserved for the WhatsApp action buttons** (`.btn`); don't use it for anything else.
-- **Type:** Instrument Sans (self-hosted, variable width 75–100%, weight 400–700). Use its width axis for drama: headings condensed (`font-stretch:75–88%`) and tight, big numbers very condensed and very large. Body is 17px/1.6. Fluid sizes with `clamp()`. Don't add another font.
-- **Spacing:** sections use `padding-block: var(--gap)`, content width `.wrap` = max 1120px. Alternate white and `--tint` sections; dark (`--deep`/`--ink`) for high-impact moments (hero, final form, a proof band).
-- **Shapes:** radius 8–10px for controls, 14–16px for cards and media. Thin `--line` borders, no heavy shadows.
-- **Components that already exist:** `.btn` (WhatsApp button), `.pick` (outline button), `.facts` (definition list), `.steps` (numbered steps), `.strip` (horizontal scroll cards), `<details>` FAQ, `<dialog class="pop">` (proof pop-ups), `.planner` (interactive month planner). **Reuse and elevate these before creating anything new.**
-- **Breakpoints:** layouts collapse to one column around 700–860px. Design mobile-first; most visitors are on phones.
+## Tokens and components
+Exact colours, fonts, radius, shadows, spacing and motion live in **`.claude/skills/brand-guidelines/SKILL.md`** (the single source of truth). Reuse the existing components before creating new ones: `.btn` (WhatsApp), `.pick`, `.facts`, `.steps`, `.strip` carousel, `<details>` FAQ, `<dialog class="pop">`, `.planner`, `.story` (featured graduate). The refuse list and craft floor are in `.claude/vendor/DIGEST.md` (sections C and D).
 
 ## Layout principles
 1. **One job per section, one primary action per screen.** The primary action is always WhatsApp ("Semak kelayakan saya"). Secondary actions (pop-ups, FAQ) are quiet: links or outline buttons.
@@ -36,9 +31,9 @@ Wow = a moment that makes the visitor think *"these people are serious, this is 
 | Idea | Why it impresses | Effort | Speed cost | Needs |
 |---|---|---|---|---|
 | **Smooth page transition between BM and EN** (`@view-transition { navigation: auto; }`) | Switching language feels like an app, not a reload | Quick | none (CSS only, ignored by old browsers) | nothing |
-| **Scroll-reveal for sections and graduate cards** (CSS `animation-timeline: view()` inside `@supports` and `prefers-reduced-motion: no-preference`) | The page feels crafted and alive as you scroll | Quick–Medium | none (no JS) | nothing |
-| **Editorial hero:** oversized condensed "12 bulan" / "RM1,250" typography, the planner as the hero's visual anchor, gold accents | A first screen people remember, with the offer in one glance | Medium | none | nothing |
-| **Proof band** under the hero: e.g. "13 graduan 2026 · MQA/FA10022 · intake setiap bulan · RM1,250/modul" in big condensed numerals | Instant credibility in one glance | Quick | none | **real, verifiable numbers from him** |
+| **One orchestrated reveal** (e.g. the planner's progress line drawing in, or the graduates arriving as a group, once) instead of identical fade-ups on every section | Feels crafted without the generic "AI fade-in" | Quick–Medium | none (CSS) | nothing |
+| **Editorial hero:** the strongest real subject first (graduates or the 12-month path), with type as the design element (scale and width contrast, not a single coloured word) | A first screen people remember | Medium | none | nothing |
+| **Proof in context** on the first phone screen: one line of verified facts next to the button, written as a sentence, not a stat row | Instant credibility without the generic stat template | Quick | none | nothing |
 | **Graduate wall:** convocation photos in a bold mosaic (desktop) / snap carousel (mobile), quote on tap | Social proof that feels like a celebration | Medium | small (lazy WebP images) | nothing (photos exist) |
 | **Graduate video moments** (10–20 s vertical clips, poster image, load on tap like the existing video) | Real voices beat any copy | Medium | small (only loads on tap) | clips + permission from graduates |
 | **"Your MBA timeline" upgrade** to the planner: show the graduation month for the chosen intake ("Mula Februari 2027 → tamat Januari 2028") with an animated progress line | Makes the decision concrete and personal | Medium | none (small JS) | nothing |

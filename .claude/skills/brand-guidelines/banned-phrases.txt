@@ -1,4 +1,5 @@
 # Phrases that make the site sound generic or AI-written. One per line, case-insensitive.
+# Owned by the brand-guidelines skill (single list for the whole repo).
 # tools/check.py warns when any of these appear in the visible text of a built page.
 # A '*' matches any word(s), e.g. "not just * but".
 # Add to this list when you spot a new one. Don't remove entries without a good reason.
@@ -84,6 +85,22 @@ at the end of the day
 let's dive in
 what if i told you
 the truth is
+
+next-gen
+next-generation
+innovative
+revolutionary
+game-changing
+cutting edge
+disrupt
+premier
+top-notch
+comprehensive solution
+tailored
+unrivalled
+unrivaled
+elite
+exclusive opportunity
 
 ## Bahasa Melayu
 bukan sekadar
