@@ -54,7 +54,7 @@ Search for each of these and update every hit.
 
 **Provider/accreditation**: hero proof line `.mq` (MQA link) and structured data `provider` (Universiti Geomatika Malaysia). Must match the MQA register.
 
-**Share images**: `preview.jpg` (BM) and `preview-en.jpg` (EN), 1200×630, Dr. Faizal's video cover + the caption headline, set per language with `<meta lang=… property="og:image">` (`?v=3`; bump it when the image changes). Changing price or wording? Re-render them too.
+**Share images**: `preview.jpg` (BM) and `preview-en.jpg` (EN), 1200×630, Dr. Faizal's face from the "5 sebab" video (frame at 26 s) + the caption headline, set per language with `<meta lang=… property="og:image">` (`?v=4`; bump it when the image changes). Changing price or wording? Re-render them too.
 
 **Domain**: written as `__SITE_URL__` in the source (og:image, structured data). The real address is set once in `tools/build.py` → `SITE_URL`. See `seo-performance` for the custom-domain checklist.
 
