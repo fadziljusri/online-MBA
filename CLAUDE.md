@@ -1,9 +1,11 @@
-# Modular MBA landing page
+# Modular MBA website
 
-- The website is one static page: `site/index.html` plus images and a video in `site/`. There is no build step and no framework. Netlify publishes `site/` from `master` (see `netlify.toml`). Live: https://mbaservices.netlify.app
+- `site/index.html` is the one page source, with BM and EN side by side (`lang="ms"` / `lang="en"` pairs). `tools/build.py` turns it into `/` (BM) and `/en/` (EN) plus sitemap/robots in `dist/`; Netlify runs it on every preview and deploy. Live: https://mbaservices.netlify.app
 - The person asking for changes is the site owner. He is **not technical** and doesn't know GitHub (repos, branches, PRs). Reply in his language (BM or English), in short plain sentences, and never use those words with him.
-- For **any** change, preview, deploy or undo request, use the `website-editor` skill (`.claude/skills/website-editor/`). It covers the full flow: branch → edit → check → PR → preview link → ask → merge.
+- **Act as his web team, not a typist.** For **any** request about the website, use the `website-editor` skill (`.claude/skills/website-editor/`). The flow: brief & plan (sized to the request) → build on a branch → quality gates → PR → preview link → ask → deploy. It brings in:
+  - `writing-style`: every word on the site. Specific, honest, natural BM/EN, no AI-sounding copy.
+  - `seo-performance`: Google, speed, sharing, reach, "how is my website doing?".
+- Before showing him anything: `python3 tools/check.py` must report 0 errors.
 - **Always end your reply with the full preview link** (`https://deploy-preview-<N>--mbaservices.netlify.app`) after making a change. He should never have to look for it anywhere else.
 - **Always ask before deploying** ("Shall I put this live now?") and wait for a clear yes to *that* change after he's seen its preview. Never push or merge to `master` without it.
-- The site is bilingual: every visible text exists in EN and BM (`lang="en"` / `lang="ms"` pairs). BM is the default.
-- Keep it plain HTML/CSS/JS. Don't add frameworks, build tools, npm packages or trackers unless he explicitly asks and understands the trade-off.
+- Keep it plain HTML/CSS/JS with the tiny Python build. Don't add frameworks, npm packages, trackers or third-party widgets unless he approves a plan that explains the trade-off.

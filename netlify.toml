@@ -1,10 +1,19 @@
-# Netlify settings for the Modular MBA landing page.
-# The site is plain HTML: no build step. Everything in site/ is published as-is.
+# Netlify settings for the Modular MBA website.
+# site/ holds the bilingual source. tools/build.py turns it into dist/:
+#   /     Bahasa Melayu      /en/  English      + sitemap.xml, robots.txt
 # This file overrides the build settings in the Netlify dashboard.
 
 [build]
-  publish = "site"
-  command = "echo 'Static site: no build step'"
+  publish = "dist"
+  command = "python3 tools/build.py"
+
+# Old links that used ?lang=en now go to the English page
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
 
 # Security headers for every page
 [[headers]]
@@ -16,7 +25,7 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 
 # Images and video: cache in the browser for 1 day.
-# If you replace a file but keep its name, bump the ?v= number in index.html
+# If you replace a file but keep its name, bump the ?v= number in site/index.html
 # so visitors get the new file straight away.
 [[headers]]
   for = "/*.jpg"
@@ -27,10 +36,20 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 [[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
   for = "/*.mp4"
   [headers.values]
     Cache-Control = "public, max-age=86400"
 [[headers]]
-  for = "/favicon.ico"
+  for = "/favicon.*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# The font file never changes (a new font would get a new file name)
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

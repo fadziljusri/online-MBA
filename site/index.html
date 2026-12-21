@@ -3,18 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modular MBA: 100% dalam talian, 12 bulan, bayar per modul</title>
-<meta name="description" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa. 100% dalam talian, RM1,250 setiap modul, intake baharu setiap bulan.">
+<title lang="ms">MBA Online 12 Bulan, Diiktiraf MQA | Modular MBA</title>
+<title lang="en">Online MBA in 12 Months, MQA-Accredited | Modular MBA</title>
+<meta lang="ms" name="description" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa. 100% dalam talian, diiktiraf MQA, RM1,250 setiap modul. Tiada ijazah? Anda mungkin layak melalui APEL.">
+<meta lang="en" name="description" content="Finish your MBA in 12 months while working full-time. 100% online, MQA-accredited, RM1,250 per module. No degree? You may qualify through APEL.">
 <meta name="theme-color" content="#3c0e1e">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa">
-<meta property="og:description" content="100% dalam talian. RM1,250 setiap modul. Intake baharu setiap bulan. Semak kelayakan anda di WhatsApp.">
-<meta property="og:image" content="https://mbaservices.netlify.app/preview.jpg"> <!-- change if the domain changes -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="Modular MBA">
+<meta lang="ms" property="og:title" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa">
+<meta lang="en" property="og:title" content="Finish your MBA in 12 months while working full-time">
+<meta lang="ms" property="og:description" content="100% dalam talian. RM1,250 setiap modul. Intake baharu setiap bulan. Semak kelayakan anda di WhatsApp.">
+<meta lang="en" property="og:description" content="100% online. RM1,250 per module. A new intake every month. Check if you qualify on WhatsApp.">
+<meta property="og:image" content="__SITE_URL__/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "__SITE_URL__/#org",
+      "name": "Modular MBA",
+      "url": "__SITE_URL__/",
+      "logo": "__SITE_URL__/apple-touch-icon.png",
+      "telephone": "+60108900437",
+      "contactPoint": {"@type": "ContactPoint", "telephone": "+60108900437", "contactType": "admissions", "availableLanguage": ["ms", "en"]}
+    },
+    {
+      "@type": "Course",
+      "@id": "__SITE_URL__/#mba",
+      "name": "Master of Business Administration (ODL)",
+      "description": "MQA-accredited MBA (MQF Level 7) by open and distance learning, taken one module a month over 12 months. Direct entry with a degree, or APEL entry for applicants aged 30+ with 5 years of work experience.",
+      "provider": {"@type": "CollegeOrUniversity", "name": "Universiti Geomatika Malaysia"},
+      "educationalCredentialAwarded": "Master of Business Administration (MQF Level 7)",
+      "timeToComplete": "P12M",
+      "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"},
+      "offers": {"@type": "Offer", "category": "Paid", "price": "16000", "priceCurrency": "MYR", "url": "__SITE_URL__/#fees"}
+    }
+  ]
+}
+</script>
 <style>
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{
   --ink:#140309; --deep:#3c0e1e; --soft:#66494f; --line:#e6d8c9; --paper:#fff; --tint:#f8f1e7;
   --wine:#6d1f33; --gold:#d4a05f;
@@ -47,8 +83,9 @@ header nav{display:flex;gap:24px}
 header nav a{color:var(--soft);text-decoration:none;font-size:.97rem;white-space:nowrap}
 header nav a:hover{color:var(--wine)}
 .langs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.langs button{border:0;background:#fff;color:var(--soft);font-family:inherit;font-weight:600;font-size:.92rem;min-width:46px;min-height:44px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.langs a{display:grid;place-items:center;background:#fff;color:var(--soft);font-weight:600;font-size:.92rem;min-width:46px;min-height:44px;text-decoration:none}
+.langs a:hover{color:var(--wine)}
+.langs a[aria-current]{background:var(--ink);color:#fff}
 @media(max-width:1080px){header .wrap{gap:18px}header nav{gap:16px}header nav a{font-size:.92rem}}
 @media(max-width:940px){header nav{display:none}}
 
@@ -209,10 +246,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <a href="#lecturer"><span lang="en">Lecturer</span><span lang="ms">Pensyarah</span></a>
       <a href="#faq"><span lang="en">FAQ</span><span lang="ms">Soalan lazim</span></a>
     </nav>
-    <div class="langs" role="group" aria-label="Language / Bahasa">
-      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-      <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
-    </div>
+    <nav class="langs" aria-label="Language / Bahasa">
+      <a href="/en/" data-switch="en" hreflang="en" title="English">EN</a>
+      <a href="/" data-switch="ms" hreflang="ms" title="Bahasa Melayu">BM</a>
+    </nav>
   </div>
 </header>
 
@@ -247,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <section class="why" id="why">
   <div class="wrap">
     <div class="player">
-      <video id="video" src="5-sebab-mba.mp4?v=2" poster="5-sebab-cover.jpg?v=2" width="720" height="1280" preload="none" playsinline controls></video>
+      <video id="video" src="/5-sebab-mba.mp4?v=2" poster="/5-sebab-cover.jpg?v=2" width="720" height="1280" preload="none" playsinline controls></video>
       <button type="button" id="play" aria-label="Main video / Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
     </div>
     <div>
@@ -271,32 +308,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <p class="lead"><span lang="en">Master of Business Administration (ODL), 18th Convocation of Universiti Geomatika Malaysia, 2026.</span><span lang="ms">Master of Business Administration (ODL), Majlis Konvokesyen Universiti Geomatika Malaysia ke-18, 2026.</span></p>
   </div>
   <ul class="strip" tabindex="0" aria-labelledby="gh">
-    <li><img src="graduan/peter.jpg" width="640" height="800" loading="lazy" alt=""><b>Peter Boon</b><em><span lang="en">Best Student Award, MBA (ODL)</span><span lang="ms">Penerima Best Student Award, MBA (ODL)</span></em><blockquote><span lang="en">&ldquo;Thank you to Dr. Faizal, Dr. Syed and the other lecturers, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan and Dr. Munirah, for the guidance that led to my best student award for MBA ODL.&rdquo;</span><span lang="ms">&ldquo;Terima kasih pada Dr. Faizal dan Dr. Syed dan pensyarah lain, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan, Dr. Munirah, atas bimbingan sehingga saya mendapat anugerah pelajar terbaik MBA ODL.&rdquo;</span></blockquote><p><span lang="en">From Kuching, Sarawak. Missed the convocation because flights for the whole family were expensive at that time.</span><span lang="ms">Dari Kuching, Sarawak. Beliau tidak dapat hadir ke majlis konvokesyen kerana tiket penerbangan untuk seisi keluarga mahal ketika itu.</span></p><button class="proof" type="button" data-pop="popPeter"><span lang="en">See the award list</span><span lang="ms">Lihat senarai anugerah</span></button></li>
-    <li><img src="graduan/zairil.jpg" width="640" height="800" loading="lazy" alt=""><b>Zairil Hizwan bin Rasemi</b><blockquote><span lang="en">&ldquo;Dr. Faizal helped me from APEL T7 all the way to my MBA, and I graduated on time!&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal bantu saya dari APEL T7 sampai ke MBA dan graduate on time!&rdquo;</span></blockquote></li>
-    <li><img src="graduan/prakash.jpg" width="640" height="800" loading="lazy" alt=""><b>Prakash a/l Vengedesweren</b><blockquote><span lang="en">&ldquo;Before this, my diploma was not recognised by MQA and my APEL T7 application was not accepted. But Dr. Faizal guided me to appeal to MQA and take the APEL exam. Now I have graduated with my master&rsquo;s!&rdquo;</span><span lang="ms">&ldquo;Sebelum ini, diploma saya tidak diiktiraf MQA dan permohonan APEL T7 saya tidak diterima. Namun begitu, Dr. Faizal guide saya untuk buat rayuan di MQA, dan ambil exam APEL. Sekarang, saya sudah grad master!&rdquo;</span></blockquote><button class="proof" type="button" data-pop="popPrakash"><span lang="en">See the MQA appeal result</span><span lang="ms">Lihat keputusan rayuan MQA</span></button></li>
-    <li><img src="graduan/shamira.jpg" width="640" height="800" loading="lazy" alt=""><b>Shamira binti Mustaffa</b><blockquote><span lang="en">&ldquo;A sensible class schedule that was never a burden helped me graduate. Thank you Dr. Syed and team for the support.&rdquo;</span><span lang="ms">&ldquo;Jadual kelas yang masuk akal dan tidak membebankan, buat saya berjaya grad. Terima kasih Dr. Syed dan team untuk support.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/rajdeep.jpg" width="640" height="800" loading="lazy" alt=""><b>Rajdeep Singh a/l Ranjit Singh</b><blockquote><span lang="en">&ldquo;I will definitely continue to a PhD under Dr. Faizal after this.&rdquo;</span><span lang="ms">&ldquo;Saya pasti sambung PhD di bawah pengurusan Dr. Faizal selepas ini.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/pragalathan.jpg" width="640" height="800" loading="lazy" alt=""><b>Pragalathan a/l Jayaraman</b><blockquote><span lang="en">&ldquo;I met Dr. Faizal in Seremban for an appointment before joining the MBA. Even though I live in another state, the online program saved me a lot of time to focus on studying.&rdquo;</span><span lang="ms">&ldquo;Saya berjumpa Dr. Faizal di Seremban untuk temujanji sebelum join MBA. Walaupun saya di luar negeri, program online banyak bantu jimat masa saya untuk fokus belajar.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/dahlia.jpg" width="640" height="800" loading="lazy" alt=""><b>Dahlia binti Kassim</b><blockquote><span lang="en">&ldquo;A genuine, recognised program that is also flexible, especially for working people like me.&rdquo;</span><span lang="ms">&ldquo;Program yang sahih dan diiktiraf, serta fleksibel, nak-nak lagi untuk orang bekerjaya seperti saya.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/farid.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohamad Farid bin Mat Saat</b><blockquote><span lang="en">&ldquo;I only learned that I could use my experience to do a master&rsquo;s after I met Dr. Faizal. Thank you.&rdquo;</span><span lang="ms">&ldquo;Saya hanya tahu pengalaman saya boleh guna untuk sambung master selepas jumpa Dr. Faizal. Terima kasih.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/mazli.jpg" width="640" height="800" loading="lazy" alt=""><b>Mazli bin Hamzah</b><blockquote><span lang="en">&ldquo;Dr. Syed guided me a lot until I passed, from the DKM program to APEL and the MBA.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed banyak guide saya sehingga lulus. Dari program DKM, APEL dan juga MBA.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/asdi.jpg" width="640" height="800" loading="lazy" alt=""><b>Wan Mohd Asdi bin Wan Mansor</b><blockquote><span lang="en">&ldquo;Dr. Faizal often reminded me about the due dates for assignments and the Final Year Paper Project. Without the reminders, I would not have graduated.&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal kerap remind saya pasal due date hantar assignment dan Final Year Paper Project. Kalau tak remind, tak grad la saya.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/fauzi.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohammad Fauzi bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed really helped me a lot as my MBA supervisor.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed memang banyak membantu sebagai supervisor MBA saya.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/saiful.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Saiful bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed Helmy is someone who truly looks after his students&rsquo; welfare. Thank you, Dr.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed Helmy adalah seorang yang sangat menjaga kebajikan pelajar. Terima kasih Dr.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/faizal.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Faizal bin Maliki</b><blockquote><span lang="en">&ldquo;I was introduced to Dr. Faizal through his university friend. Alhamdulillah, despite a heavy workload, I could still follow the class recordings and finish my MBA.&rdquo;</span><span lang="ms">&ldquo;Saya dikenalkan kepada Dr. Faizal melalui rakan universitinya. Alhamdulillah, walaupun kekangan tugas yang berlambak, saya masih dapat ikuti rakaman kelas dan tamatkan MBA.&rdquo;</span></blockquote></li>
-    <li><img src="graduan/bashirul.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Bashirul bin Md Sidek @ Ahmad Sidiki</b><blockquote><span lang="en">&ldquo;As class leader of this MBA batch, I am very proud to see my fellow students and myself graduate with our MBA.&rdquo;</span><span lang="ms">&ldquo;Saya selaku ketua kelas batch MBA ini, sangat bangga melihat rakan-rakan seperjuangan dan saya sendiri grad MBA.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/peter.jpg" width="640" height="800" loading="lazy" alt=""><b>Peter Boon</b><em><span lang="en">Best Student Award, MBA (ODL)</span><span lang="ms">Penerima Best Student Award, MBA (ODL)</span></em><blockquote><span lang="en">&ldquo;Thank you to Dr. Faizal, Dr. Syed and the other lecturers, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan and Dr. Munirah, for the guidance that led to my best student award for MBA ODL.&rdquo;</span><span lang="ms">&ldquo;Terima kasih pada Dr. Faizal dan Dr. Syed dan pensyarah lain, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan, Dr. Munirah, atas bimbingan sehingga saya mendapat anugerah pelajar terbaik MBA ODL.&rdquo;</span></blockquote><p><span lang="en">From Kuching, Sarawak. Missed the convocation because flights for the whole family were expensive at that time.</span><span lang="ms">Dari Kuching, Sarawak. Beliau tidak dapat hadir ke majlis konvokesyen kerana tiket penerbangan untuk seisi keluarga mahal ketika itu.</span></p><button class="proof" type="button" data-pop="popPeter"><span lang="en">See the award list</span><span lang="ms">Lihat senarai anugerah</span></button></li>
+    <li><img src="/graduan/zairil.jpg" width="640" height="800" loading="lazy" alt=""><b>Zairil Hizwan bin Rasemi</b><blockquote><span lang="en">&ldquo;Dr. Faizal helped me from APEL T7 all the way to my MBA, and I graduated on time!&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal bantu saya dari APEL T7 sampai ke MBA dan graduate on time!&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/prakash.jpg" width="640" height="800" loading="lazy" alt=""><b>Prakash a/l Vengedesweren</b><blockquote><span lang="en">&ldquo;Before this, my diploma was not recognised by MQA and my APEL T7 application was not accepted. But Dr. Faizal guided me to appeal to MQA and take the APEL exam. Now I have graduated with my master&rsquo;s!&rdquo;</span><span lang="ms">&ldquo;Sebelum ini, diploma saya tidak diiktiraf MQA dan permohonan APEL T7 saya tidak diterima. Namun begitu, Dr. Faizal guide saya untuk buat rayuan di MQA, dan ambil exam APEL. Sekarang, saya sudah grad master!&rdquo;</span></blockquote><button class="proof" type="button" data-pop="popPrakash"><span lang="en">See the MQA appeal result</span><span lang="ms">Lihat keputusan rayuan MQA</span></button></li>
+    <li><img src="/graduan/shamira.jpg" width="640" height="800" loading="lazy" alt=""><b>Shamira binti Mustaffa</b><blockquote><span lang="en">&ldquo;A sensible class schedule that was never a burden helped me graduate. Thank you Dr. Syed and team for the support.&rdquo;</span><span lang="ms">&ldquo;Jadual kelas yang masuk akal dan tidak membebankan, buat saya berjaya grad. Terima kasih Dr. Syed dan team untuk support.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/rajdeep.jpg" width="640" height="800" loading="lazy" alt=""><b>Rajdeep Singh a/l Ranjit Singh</b><blockquote><span lang="en">&ldquo;I will definitely continue to a PhD under Dr. Faizal after this.&rdquo;</span><span lang="ms">&ldquo;Saya pasti sambung PhD di bawah pengurusan Dr. Faizal selepas ini.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/pragalathan.jpg" width="640" height="800" loading="lazy" alt=""><b>Pragalathan a/l Jayaraman</b><blockquote><span lang="en">&ldquo;I met Dr. Faizal in Seremban for an appointment before joining the MBA. Even though I live in another state, the online program saved me a lot of time to focus on studying.&rdquo;</span><span lang="ms">&ldquo;Saya berjumpa Dr. Faizal di Seremban untuk temujanji sebelum join MBA. Walaupun saya di luar negeri, program online banyak bantu jimat masa saya untuk fokus belajar.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/dahlia.jpg" width="640" height="800" loading="lazy" alt=""><b>Dahlia binti Kassim</b><blockquote><span lang="en">&ldquo;A genuine, recognised program that is also flexible, especially for working people like me.&rdquo;</span><span lang="ms">&ldquo;Program yang sahih dan diiktiraf, serta fleksibel, nak-nak lagi untuk orang bekerjaya seperti saya.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/farid.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohamad Farid bin Mat Saat</b><blockquote><span lang="en">&ldquo;I only learned that I could use my experience to do a master&rsquo;s after I met Dr. Faizal. Thank you.&rdquo;</span><span lang="ms">&ldquo;Saya hanya tahu pengalaman saya boleh guna untuk sambung master selepas jumpa Dr. Faizal. Terima kasih.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/mazli.jpg" width="640" height="800" loading="lazy" alt=""><b>Mazli bin Hamzah</b><blockquote><span lang="en">&ldquo;Dr. Syed guided me a lot until I passed, from the DKM program to APEL and the MBA.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed banyak guide saya sehingga lulus. Dari program DKM, APEL dan juga MBA.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/asdi.jpg" width="640" height="800" loading="lazy" alt=""><b>Wan Mohd Asdi bin Wan Mansor</b><blockquote><span lang="en">&ldquo;Dr. Faizal often reminded me about the due dates for assignments and the Final Year Paper Project. Without the reminders, I would not have graduated.&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal kerap remind saya pasal due date hantar assignment dan Final Year Paper Project. Kalau tak remind, tak grad la saya.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/fauzi.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohammad Fauzi bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed really helped me a lot as my MBA supervisor.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed memang banyak membantu sebagai supervisor MBA saya.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/saiful.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Saiful bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed Helmy is someone who truly looks after his students&rsquo; welfare. Thank you, Dr.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed Helmy adalah seorang yang sangat menjaga kebajikan pelajar. Terima kasih Dr.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/faizal.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Faizal bin Maliki</b><blockquote><span lang="en">&ldquo;I was introduced to Dr. Faizal through his university friend. Alhamdulillah, despite a heavy workload, I could still follow the class recordings and finish my MBA.&rdquo;</span><span lang="ms">&ldquo;Saya dikenalkan kepada Dr. Faizal melalui rakan universitinya. Alhamdulillah, walaupun kekangan tugas yang berlambak, saya masih dapat ikuti rakaman kelas dan tamatkan MBA.&rdquo;</span></blockquote></li>
+    <li><img src="/graduan/bashirul.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Bashirul bin Md Sidek @ Ahmad Sidiki</b><blockquote><span lang="en">&ldquo;As class leader of this MBA batch, I am very proud to see my fellow students and myself graduate with our MBA.&rdquo;</span><span lang="ms">&ldquo;Saya selaku ketua kelas batch MBA ini, sangat bangga melihat rakan-rakan seperjuangan dan saya sendiri grad MBA.&rdquo;</span></blockquote></li>
   </ul>
   <dialog class="pop" id="popPeter" aria-labelledby="popPeterT">
     <div class="ptop"><b id="popPeterT"><span lang="en">Best Student Awards, Iqra&rsquo; Business School</span><span lang="ms">Best Student Awards, Iqra&rsquo; Business School</span></b>
     <button type="button"><span lang="en">Close</span><span lang="ms">Tutup</span></button></div>
     <p><span lang="en">Other recipients&rsquo; names are blurred for their privacy.</span><span lang="ms">Nama penerima lain dikaburkan untuk privasi mereka.</span></p>
-    <img src="graduan/peter-award.jpg" width="890" height="860" loading="lazy" alt="Best Student Awards, Master of Business Administration - ODL: Peter Boon">
+    <img src="/graduan/peter-award.jpg" width="890" height="860" loading="lazy" alt="Best Student Awards, Master of Business Administration - ODL: Peter Boon">
   </dialog>
   <dialog class="pop" id="popPrakash" aria-labelledby="popPrakashT">
     <div class="ptop"><b id="popPrakashT"><span lang="en">Prakash&rsquo;s appeal result, MQA APEL screening meeting, 1 October 2024</span><span lang="ms">Keputusan rayuan Prakash, Mesyuarat Saringan APEL MQA, 1 Oktober 2024</span></b>
     <button type="button"><span lang="en">Close</span><span lang="ms">Tutup</span></button></div>
     <p><span lang="en">Each appeal is decided by MQA on its own merits.</span><span lang="ms">Setiap rayuan diputuskan oleh MQA mengikut kes masing-masing.</span></p>
-    <img src="graduan/prakash-mqa.png" width="896" height="1069" loading="lazy" alt="E-mel keputusan: permohonan rayuan Prakash a/l Vengedesweren diterima untuk proses penilaian APEL peringkat Ijazah Sarjana (Tahap 7).">
+    <img src="/graduan/prakash-mqa.webp" width="896" height="1068" loading="lazy" alt="E-mel keputusan: permohonan rayuan Prakash a/l Vengedesweren diterima untuk proses penilaian APEL peringkat Ijazah Sarjana (Tahap 7).">
   </dialog>
 </section>
 
@@ -382,13 +419,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       </dl>
       <p class="order"><span lang="en">Left to right in the photo.</span><span lang="ms">Dari kiri ke kanan dalam gambar.</span></p>
     </div>
-    <img src="team.jpg?v=2" width="1200" height="1500" loading="lazy" alt="Dr. Faizal Jusri, Dr. Syed Helmy bin Syed Abu Bakar">
+    <img src="/team.jpg?v=2" width="1200" height="1500" loading="lazy" alt="Dr. Faizal Jusri, Dr. Syed Helmy bin Syed Abu Bakar">
   </div>
 </section>
 
 <section class="lect" id="lecturer">
   <div class="wrap">
-    <img class="photo" src="dr-syed-helmy.jpg" width="640" height="800" loading="lazy" alt="Dr. Syed Helmy bin Syed Abu Bakar">
+    <img class="photo" src="/dr-syed-helmy.jpg" width="640" height="800" loading="lazy" alt="Dr. Syed Helmy bin Syed Abu Bakar">
     <div>
       <h2>Dr. Syed Helmy bin Syed Abu Bakar, PhD</h2>
       <p class="role"><span lang="en">Your lecturer, with 28 years in education leadership</span><span lang="ms">Pensyarah anda, dengan 28 tahun pengalaman dalam kepimpinan pendidikan</span></p>
@@ -422,6 +459,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <form id="form" name="mba-enquiry" method="POST" data-netlify="true" netlify-honeypot="website">
       <input type="hidden" name="form-name" value="mba-enquiry">
       <input type="hidden" name="language" id="language">
+      <input type="hidden" name="source" id="source">
       <p hidden><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div>
         <label class="f" for="name"><span lang="en">Your name</span><span lang="ms">Nama anda</span></label>
@@ -494,17 +532,8 @@ for (let i = 1; i <= 12; i++) {
   $('#months').append(b);
 }
 
-function setLang(l) {
-  root.lang = l;
-  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-  document.title = l === 'ms' ? 'Modular MBA: 100% dalam talian, 12 bulan, bayar per modul' : 'Modular MBA: 100% online, 12 months, pay per module';
-  try { localStorage.setItem('lang', l); } catch {}
-  render();
-}
-$$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
-let saved; try { saved = localStorage.getItem('lang'); } catch {}
-const asked = new URLSearchParams(location.search).get('lang');   // BM by default; ?lang=en opens in English
-setLang((asked || saved) === 'en' ? 'en' : 'ms');
+// Each language has its own page (/ and /en/); <html lang> says which one this is
+render();
 
 $$('[data-route]').forEach(a => a.addEventListener('click', () => {
   $(`input[name=route][value=${a.dataset.route}]`).checked = true;
@@ -516,6 +545,17 @@ const text = {
   ms: { hi: n => `Hai, saya ${n}. Saya ingin menyemak kelayakan untuk Modular MBA.`, r: 'Kelayakan saya', q: 'Soalan saya',
         degree: 'Ijazah sarjana muda', apel: 'STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf', spm: 'SPM', 'no-spm': 'Tiada SPM' }
 };
+// Where this visitor came from (?src=facebook-jan, utm_source, or the referring site).
+// Saved with the enquiry in Netlify Forms. No cookies, no tracking scripts.
+let source = 'direct';
+try {
+  const q = new URLSearchParams(location.search);
+  const ref = document.referrer ? new URL(document.referrer).hostname : '';
+  source = [q.get('src') || q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ')
+    || (ref && ref !== location.hostname ? ref : '') || sessionStorage.getItem('src') || 'direct';
+  sessionStorage.setItem('src', source);
+} catch {}
+
 $('#name').addEventListener('input', e => e.target.setCustomValidity(''));
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
@@ -529,6 +569,7 @@ $('#form').addEventListener('submit', e => {
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
   // Backup copy: saved in Netlify > Forms even if the visitor never presses send in WhatsApp
   $('#language').value = root.lang;
+  $('#source').value = source.slice(0, 80);
   fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(new FormData(e.target)).toString() }).catch(() => {});
   if (!window.open(url, '_blank')) location.href = url;   // popup blocked: open in this tab
