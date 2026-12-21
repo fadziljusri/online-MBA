@@ -15,11 +15,11 @@ These are hard rules. Every other skill and every vendored playbook (`.claude/ve
 
 | Proof | Source | Where it's shown |
 |---|---|---|
-| MQA-accredited **Master of Business Administration**, **MQF Level 7**, ref **MQA/FA10022**, open and distance learning, provider **Universiti Geomatika Malaysia** | MQA register (linked on the page) | proof band, structured data |
+| MQA-accredited **Master of Business Administration**, **MQF Level 7**, ref **MQA/FA10022**, open and distance learning, provider **Universiti Geomatika Malaysia** | MQA register (linked on the page) | hero proof line, structured data |
 | Graduates of the **18th UGM Convocation, 2026** with names, photos and their own words | the graduates themselves | `#graduan` |
 | **Peter Boon**, Best Student Award, MBA (ODL) | award list image | featured story + pop-up |
 | **Prakash**: APEL appeal accepted by MQA (1 Oct 2024) | MQA letter image (MyKad redacted) | featured story + pop-up |
-| **RM1,250/module + RM1,000 registration = RM16,000**, EPF withdrawal subject to KWSP approval | owner | hero, proof band, fees, FAQ, JSON-LD |
+| **RM1,250/module + RM1,000 registration = RM16,000**, EPF withdrawal subject to KWSP approval | owner | hero, fees breakdown, FAQ, JSON-LD |
 | Intake every month on the **second Saturday** | owner | hero, fees, how-to-start |
 | "Recognised by **JPA**" | **unverified**: keep or remove only on the owner's word with a source | 5 reasons list |
 
@@ -32,9 +32,9 @@ These are hard rules. Every other skill and every vendored playbook (`.claude/ve
 | Token | Hex | Use |
 |---|---|---|
 | `--ink` | `#140309` | text; darkest band (the form section) |
-| `--deep` | `#3c0e1e` | hero and dark feature bands |
+| `--deep` | `#3c0e1e` | hero, the fees band, the end-of-graduates call to action |
 | `--wine` | `#6d1f33` | accents, links, active states, big numbers on light backgrounds |
-| `--gold` | `#d4a05f` | highlights on dark, key words in headlines, focus ring, progress |
+| `--gold` | `#d4a05f` | on dark only: the big fee figure, dates and links on dark, focus ring, progress. Never to colour a single word in a headline |
 | `--soft` | `#66494f` | secondary text (≥4.5:1 on white and on `--tint`) |
 | `--tint` | `#f8f1e7` | alternate section background, cards |
 | `--line` | `#e6d8c9` | borders and dividers |
@@ -45,8 +45,7 @@ No other colours, gradients only as subtle depth in dark bands using the palette
 
 **Typography**
 - **Body:** Instrument Sans (self-hosted variable woff2, weights 400–700, width 75–100%), 17px / 1.6, `--soft` for secondary text.
-- **Display:** *(chosen in the 2026-12 redesign; see the "Display face" line below once set)*. Headlines condensed and tight (`letter-spacing:-.02em`), large numbers very condensed.
-- Display face: **TBD**
+- **Display:** **Big Shoulders Display** (self-hosted latin woff2, weight 800 used, chosen by the owner in Dec 2026) for `h1`, `h2`, the fee figures and the end-of-graduates line. Tall, condensed, poster-like: it is the page's personality. `letter-spacing:0`, line-height ~0.95. Never for body text, buttons, labels or small headings (`h3`, the planner heading, names stay in Instrument Sans).
 - Fluid scale with `clamp()`: h1 `2.35–4rem`, h2 `1.75–2.6rem`, h3 `1.1–1.3rem`, big numbers `2.1–4.8rem`. At most **2 font families** on the page, both self-hosted with their OFL licence in `site/fonts/`.
 
 **Shape, depth, space, motion**

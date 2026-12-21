@@ -6,21 +6,19 @@ Line numbers change after every edit, so **search for the text** instead of trus
 
 ## How the file is laid out
 1. `<head>`: `<title lang="ms">` + `<title lang="en">`, `<meta lang=… name="description">` ×2, icons, font preload, social preview (`og:*`, one per language where it's text), **structured data** (`<script type="application/ld+json">`: organisation + course), then **all CSS** in one `<style>` block. Colours are variables at the top (`--wine`, `--gold`, `--deep`, …).
-2. `<body>`, in page order:
+2. `<body>`, in page order (ordered by the visitor's questions: what is it → is it real → why → can I get in → can I afford it → what will I study → how to start → who → doubts → act):
 
 | Section (id) | What it is | Notes |
 |---|---|---|
 | `header` | Brand, menu links, EN/BM switch | Menu links point to the section ids below. The EN/BM switch is two links with `data-switch`; the build sets their URLs, so don't edit those `href`s |
-| `.hero` | Headline, fee line, main button, "next intake", 12-month planner | Planner is filled in by JS |
-| `.stats` | Proof band under the hero: big numbers (12 · RM1,250 · MQF 7 · Monthly intake) + MQA register link | Must stay factual; update with the facts below |
-| `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` (also the `.player` background in CSS). Keep the `.player > .vbox > video + .mbar` structure: it powers the **mini player** (video keeps playing in a corner when you scroll away; ↗ returns, × stops). The `.player` must not get a CSS transform/animation or the mini player breaks. |
+| `.hero` | Headline, fee line, main button, "next intake", **MQA proof line** (`.mq`, with the register link), 12-month planner | Planner is filled in by JS. The proof line is the first-screen trust signal; keep it |
 | `#graduan` | **Two featured stories** (`.feat > .story`: Peter, Prakash, each with kicker line + proof pop-up) → **12 more graduates** (`ul#gwall`: a carousel on all screens, with ← → arrows on desktop, swipe on phones, and a `1 / 12` counter; quotes cut to 2 lines with "Baca lagi" opening the `#story` pop-up) → `.gcta` "Anda boleh jadi graduan seterusnya" + WhatsApp button | Photos in `graduan/`. Photos are shown uncropped (4:5); don't crop or zoom faces, as the owner prefers the full convocation photo. The "12" in `#gsub` and the JS counter count the `#gwall` cards automatically except that heading text: update "12 lagi graduan / 12 more graduates" if you add or remove one |
-| `#fees` | Big price + EPF / payment plan / intake facts | |
-| `#subjects` | 12 subjects, one per calendar month + Final Year Paper Project | Subject names are English only (official names) |
+| `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` (also the `.player` background in CSS). Keep the `.player > .vbox > video + .mbar` structure: it powers the **mini player** (video keeps playing in a corner when you scroll away; ↗ returns, × stops). The `.player` must not get a CSS transform/animation or the mini player breaks. |
 | `#routes` | 3 entry routes (degree / APEL / SPM) | "This is me" buttons pre-select the form |
+| `#fees` | **Dark band**: headline, huge `RM1,250 / modul`, a breakdown list (`.bill`: 12 × RM1,250 = RM15,000 · registration RM1,000 · **total RM16,000**) + EPF / payment plan / intake facts | The page's mid-scroll high point. Keep the breakdown arithmetic right |
+| `#subjects` | 12 subjects, one per calendar month + Final Year Paper Project | Subject names are English only (official names) |
 | `.how` | 3 steps to start | |
-| `#team` | Dr. Faizal & Dr. Syed + `team.jpg` | |
-| `#lecturer` | Dr. Syed Helmy profile + `dr-syed-helmy.jpg` | |
+| `#team` | **The people guiding you**: `team.jpg` first, then Dr. Faizal (Learning Centre Manager / Pengurus Pusat Pembelajaran) and Dr. Syed (Program Director / Pengarah Program) with his bio in `dd.bio` | Dr. Faizal is the "saya" of the page (graduates signature, 5-reasons video). `dr-syed-helmy.jpg` is no longer used on the page |
 | `#faq` | Questions as `<details>` | |
 | `#ask` | Enquiry form → opens WhatsApp + saves a copy in Netlify Forms | **Don't break the form** (see below) |
 | `footer`, `#bar` | Footer, sticky mobile button | |
@@ -34,13 +32,12 @@ Search for each of these and update every hit.
 - both `meta … name="description"` and both `og:description`
 - structured data: `"price": "16000"` in the Course offer (the **total**; the checker errors if this total isn't shown on the page)
 - hero lead (EN + MS)
-- `.stats` band "RM1,250"
-- `#fees` big `.price` and the lead under it
+- `#fees` big `.price` and the `.bill` breakdown (RM15,000 line and RM16,000 total)
 - FAQ "How much does it cost in total?" (EN + MS)
 - JS: `FEE = 1250` (planner "fees so far")
-- Recalculate the **totals** too: 12 × fee + registration fee. The totals appear in `#fees` lead and the FAQ (EN + MS). Now RM15,000 for modules + RM1,000 registration = RM16,000.
+- Recalculate the **totals** too: 12 × fee + registration fee. The totals appear in the `#fees` `.bill` breakdown and the FAQ (EN + MS). Now RM15,000 for modules + RM1,000 registration = RM16,000.
 
-**Registration fee (now RM1,000)**: `#fees` lead, FAQ cost answer → and the totals.
+**Registration fee (now RM1,000)**: `#fees` `.bill`, FAQ cost answer → and the totals.
 
 **Phone / WhatsApp (now +60 10-890 0437)**
 - JS `const WHATSAPP = '60108900437'` (no plus, no spaces)
@@ -51,12 +48,11 @@ Search for each of these and update every hit.
 - hero "Next intake" fallback text (EN + MS)
 - `#fees` "A new intake every month" (EN + MS)
 - `.how` step 3 (EN + MS)
-- `.stats` band "Monthly / Bulanan" label
 - JS `nextIntake()` computes the date. Only change its logic if the rule itself changes.
 
-**Programme length (12 months)**: both `<title>`s, both descriptions, both `og:title`s, hero h1 (the gold `<em>12 bulan</em>`), `.stats` "12", planner heading and its "you finish in" line (JS: `start.getMonth() + 11`), structured data `timeToComplete: P12M`.
+**Programme length (12 months)**: both `<title>`s, both descriptions, both `og:title`s, hero h1, planner heading and its "you finish in" line (JS: `start.getMonth() + 11`), structured data `timeToComplete: P12M`.
 
-**Provider/accreditation**: award bar (MQA link) and structured data `provider` (Universiti Geomatika Malaysia). Must match the MQA register.
+**Provider/accreditation**: hero proof line `.mq` (MQA link) and structured data `provider` (Universiti Geomatika Malaysia). Must match the MQA register.
 
 **Domain**: written as `__SITE_URL__` in the source (og:image, structured data). The real address is set once in `tools/build.py` → `SITE_URL`. See `seo-performance` for the custom-domain checklist.
 

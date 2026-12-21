@@ -66,8 +66,10 @@ def main():
     if wanted:
         ids = [i for i in ids if i in wanted] or wanted
 
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=dist)
-    handler.log_message = lambda *a: None
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):   # keep output short (it's read by Claude)
+            pass
+    handler = functools.partial(Quiet, directory=dist)
     with socketserver.TCPServer(("127.0.0.1", 0), handler) as httpd:
         port = httpd.server_address[1]
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
