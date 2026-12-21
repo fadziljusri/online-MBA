@@ -798,7 +798,7 @@ $('#form').addEventListener('submit', e => {
 
 // Meta Pixel: loads only after the visitor taps OK (PDPA). Choice kept in this browser.
 // Events: PageView (every page), Lead (enquiry form sent), Contact (phone or WhatsApp link tapped).
-const PIXEL_ID = 'PIXEL_ID';   // replace with the 15-16 digit ID from Meta Events Manager
+const PIXEL_ID = '1876014350104973';   // from Meta Events Manager
 function pixelOn() {
   if (window.fbq || !/^\d{15,16}$/.test(PIXEL_ID)) return;
   const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
