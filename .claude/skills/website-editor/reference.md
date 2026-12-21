@@ -13,7 +13,7 @@ Line numbers change after every edit, so **search for the text** instead of trus
 | `header` | Brand, menu links, EN/BM switch | Menu links point to the section ids below. The EN/BM switch is two links with `data-switch`; the build sets their URLs, so don't edit those `href`s |
 | `.hero` | Headline, fee line, main button, "next intake", 12-month planner | Planner is filled in by JS |
 | `.stats` | Proof band under the hero: big numbers (12 · RM1,250 · MQF 7 · Monthly intake) + MQA register link | Must stay factual; update with the facts below |
-| `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` |
+| `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` (also the `.player` background in CSS). Keep the `.player > .vbox > video + .mbar` structure: it powers the **mini player** (video keeps playing in a corner when you scroll away; ↗ returns, × stops). The `.player` must not get a CSS transform/animation or the mini player breaks. |
 | `#graduan` | Scrolling strip of graduate cards + 2 pop-up dialogs (Peter's award, Prakash's MQA letter) | Photos in `graduan/` |
 | `#fees` | Big price + EPF / payment plan / intake facts | |
 | `#subjects` | 12 subjects, one per calendar month + Final Year Paper Project | Subject names are English only (official names) |
