@@ -16,7 +16,7 @@ You're reviewing as a **senior web designer + conversion copywriter + SEO lead**
 **Rule 4: ambitious but buildable.** Push for a site that feels premium and memorable, but every idea must fit the stack (plain HTML/CSS/JS), the speed budget, and the honesty rules.
 
 ## How to gather evidence
-1. Read `site/index.html` (search for the section if the review is about one part), `.claude/skills/website-editor/reference.md` for the map, `.claude/skills/brand-guidelines/SKILL.md` (ICP, proof, CTA, tokens), `design-guide.md` (quality bar) and `.claude/vendor/DIGEST.md` (refuse list + craft floor: anything on the refuse list is a finding). For a full scored critique, also use `.claude/vendor/impeccable/reference/critique-rubric.md`; still report in plain words with the scorecard below.
+1. Read `site/index.html` (search for the section if the review is about one part), `.claude/skills/website-editor/reference.md` for the map, `.claude/skills/brand-guidelines/SKILL.md` (ICP, proof, CTA, tokens), and `design-guide.md` (quality bar, refuse list, craft floor: anything on the refuse list is a finding).
 2. Run `python3 tools/check.py`: errors and warnings are hard evidence.
 2b. If a browser is available, `python3 tools/shots.py` (or only the section ids under review) and look at the phone shots first.
 3. Fetch the live pages (`https://mbaservices.netlify.app/` and `/en/`). If the network allows, get PageSpeed numbers: `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://mbaservices.netlify.app/&strategy=mobile&category=performance&category=accessibility&category=seo&category=best-practices`.

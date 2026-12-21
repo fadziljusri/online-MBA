@@ -48,7 +48,7 @@ No other colours. Gradients only as subtle depth in dark bands using the palette
 - Headlines `h1`/`h2` and big figures: **800**, `letter-spacing:-.02em`. Body: **400**, 16.5px / 1.65. Labels, names, buttons: 600–700. No second font family.
 - Fluid scale with `clamp()`: h1 `2.1–3.6rem`, h2 `1.65–2.45rem`, h3 `1.1–1.3rem`, the big fee figure `4–6.5rem`.
 
-**Brand devices (taken from the video; they override the generic refuse list in `.claude/vendor/DIGEST.md`)**
+**Brand devices (taken from the video; they override the generic refuse list in `.claude/skills/site-review/design-guide.md`)**
 1. **Caption pair:** a light white lead-in line followed by a heavy **gold** line, e.g. *Tamatkan MBA dalam* / **12 bulan** / *sambil bekerja sepenuh masa*. Classes `.cap` > `.cap-in` / `.cap-gold` / `.cap-out`. Use it **only on dark backgrounds** and **at most once per section** (now: hero `h1`, end-of-graduates call to action). Never gold-colour a single word inside a normal sentence.
 2. **Gold pill label** (the video's "SEBAB 1 / 5"): gold background, ink text, 800 weight, pill radius, e.g. the "1 / 5" markers in the 5-reasons list. Only for real sequences or counts, never as a decorative eyebrow above headings.
 3. **Grid texture** on dark bands: `var(--grid)` (white 4% lines, 44px) layered over `--deep`/`--ink` with a soft wine glow. Dark bands only.

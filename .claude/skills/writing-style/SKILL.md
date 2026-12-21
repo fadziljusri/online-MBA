@@ -5,7 +5,7 @@ description: Use whenever you write, rewrite, translate or review ANY visible te
 
 # Writing style: sound like a real person, not a brochure
 
-The ideal visitor, proof points and single call to action are defined in `.claude/skills/brand-guidelines/SKILL.md`; extra anti-AI-tell rules are in section A of `.claude/vendor/DIGEST.md`.
+The ideal visitor, proof points and single call to action are defined in `.claude/skills/brand-guidelines/SKILL.md`.
 
 **Who reads this site:** working Malaysian adults, often 30+, many without a degree, thinking about an MBA for promotion, a career change, or a qualification they missed out on. They're careful with money, they've seen plenty of education scams and hard selling, and most read on their phones in BM.
 

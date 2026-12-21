@@ -28,32 +28,9 @@ MANIFEST = {
         "skills/frontend-design/SKILL.md": "SKILL.md",
         "skills/frontend-design/LICENSE.txt": "LICENSE.txt",
     }),
-    "taste-skill": ("Leonxlnx/taste-skill", "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb", "MIT", {
-        "LICENSE": "LICENSE",
-        "skills/taste-skill/SKILL.md": "SKILL.md",
-        "skills/taste-copywriting/SKILL.md": "taste-copywriting/SKILL.md",
-        **{f"skills/taste-skill/references/{n}.md": f"references/{n}.md" for n in (
-            "writing", "copy-tells", "craft", "layouts", "sections", "story", "type-elements",
-            "motion", "photos", "backgrounds", "moments", "interactions", "perf")},
-    }),
-    "impeccable": ("pbakaus/impeccable", "509ebf43a9540fce3ce67f904ce05768db76649d", "Apache-2.0", {
-        "LICENSE": "LICENSE",
-        ".claude/skills/impeccable/SKILL.md": "SKILL.md",
-        **{f".claude/skills/impeccable/reference/{n}.md": f"reference/{n}.md" for n in (
-            "craft-floor", "critique", "critique-rubric", "audit", "polish", "quieter", "bolder",
-            "colorize", "animate", "typeset", "layout", "delight", "clarify", "distill",
-            "mode-persuade", "new-work", "new-work-world", "new-work-comp", "routing")},
-    }),
     "marketingskills": ("coreyhaines31/marketingskills", "90606af73c0848bc7d86e011a2e305c83961e0b3", "MIT", {
         "LICENSE": "LICENSE",
         "skills/copywriting/SKILL.md": "copywriting/SKILL.md",
-        **{f"skills/copywriting/references/{n}.md": f"copywriting/references/{n}.md" for n in ("ai-tells", "copy-frameworks", "natural-transitions")},
-        "skills/cro/SKILL.md": "cro/SKILL.md",
-        **{f"skills/cro/references/{n}.md": f"cro/references/{n}.md" for n in ("form", "screen-simplification")},
-        "skills/seo-audit/SKILL.md": "seo-audit/SKILL.md",
-        **{f"skills/seo-audit/references/{n}.md": f"seo-audit/references/{n}.md" for n in ("title-tags", "on-page-and-content", "technical-seo", "international-seo")},
-        "skills/copy-editing/SKILL.md": "copy-editing/SKILL.md",
-        **{f"skills/copy-editing/references/{n}.md": f"copy-editing/references/{n}.md" for n in ("checklist", "plain-english-alternatives")},
     }),
 }
 

@@ -17,7 +17,7 @@ Under the hood, Claude follows five skills in [`.claude/skills/`](.claude/skills
 | [`site-review`](.claude/skills/site-review/SKILL.md) | Critique on request: scorecard, prioritised recommendations with impact × effort, wow ideas. `design-guide.md` = design system + quality bar used for every layout change. |
 | [`brand-guidelines`](.claude/skills/brand-guidelines/SKILL.md) | Single source of truth: colour/font/radius/shadow/spacing/motion tokens, banned words (`banned-phrases.txt`, checked by `tools/check.py`), ideal visitor, verified proof points, the one CTA. |
 
-**Vendored playbooks** (`.claude/vendor/`, read-only, pinned, licences kept): Anthropic `frontend-design`, `taste-skill`, `impeccable`, and `marketingskills` (copywriting, cro, seo-audit, copy-editing). They live outside `.claude/skills/` so they never auto-trigger or run hooks; the skills above read `.claude/vendor/DIGEST.md` (a one-page distillation) and open a full playbook only when needed. Update with `python3 tools/vendor_skills.py` (see `.claude/vendor/README.md`).
+**Vendored playbooks** (`.claude/vendor/`, read-only, pinned, licences kept): Anthropic's `frontend-design` and `marketingskills/copywriting`, two single files kept outside `.claude/skills/` so they never auto-trigger. Update with `python3 tools/vendor_skills.py`.
 
 ## What's in this repo
 

@@ -14,7 +14,7 @@ The owner's standard: **the site should look amazing and have impact, not just a
 Before proposing or building any layout, ask yourself: *would a top design studio be proud to show this section in its portfolio, and would a 35-year-old supervisor reading on a phone on the LRT understand it in 5 seconds?* Both must be yes.
 
 ## Tokens and components
-Exact colours, fonts, radius, shadows, spacing and motion live in **`.claude/skills/brand-guidelines/SKILL.md`** (the single source of truth). Reuse the existing components before creating new ones: `.btn` (WhatsApp), `.pick`, `.facts`, `.steps`, `.strip` carousel, `<details>` FAQ, `<dialog class="pop">`, `.planner`, `.story` (featured graduate). The refuse list and craft floor are in `.claude/vendor/DIGEST.md` (sections C and D).
+Exact colours, fonts, radius, shadows, spacing and motion live in **`.claude/skills/brand-guidelines/SKILL.md`** (the single source of truth). Reuse the existing components before creating new ones: `.btn` (WhatsApp), `.pick`, `.facts`, `.steps`, `.strip` carousel, `<details>` FAQ, `<dialog class="pop">`, `.planner`, `.story` (featured graduate). The refuse list and craft floor are below.
 
 ## Layout principles
 1. **One job per section, one primary action per screen.** The primary action is always WhatsApp ("Semak kelayakan saya"). Secondary actions (pop-ups, FAQ) are quiet: links or outline buttons.
@@ -24,6 +24,22 @@ Exact colours, fonts, radius, shadows, spacing and motion live in **`.claude/ski
 5. **Mobile first:** tap targets ≥44px, body text ≥16px, no horizontal scroll except intentional strips, the main button reachable by thumb, nothing important hidden on mobile. Signature moments must work *best* on a phone.
 6. **Restraint signals quality.** Fewer colours, fewer font sizes, fewer boxes, no clip-art icons, no stock photos. Real photos of real people beat polished stock every time for this audience.
 7. **Accessible by default:** contrast ≥4.5:1 for text, visible focus (`:focus-visible` gold ring), real `<button>`/`<a>` elements, labels on inputs, `prefers-reduced-motion` respected.
+
+## Refuse list (generic "AI-made" tells): don't use unless the brief truly earns it
+**Exception:** the brand devices defined in `brand-guidelines` (caption pair, gold pill, grid texture, glass window panel) come from the owner's own video. They are the brand, so use them exactly as defined there, and keep everything else on this list out.
+
+- Accenting a single word in a headline with colour/italic/bold; ALL-CAPS labels; **eyebrow/kicker labels above headings**; section numbers 01/02/03 (only for real sequences).
+- The "hero-metric" template (big number + small label + stat row + accent); identical icon+heading+text **card trios/grids**; nested cards.
+- Gradient text; glass/blur as decoration; glow halos; a coloured **bar down one side** of a box; hard offset shadows; one radius and one grey shadow on everything.
+- Template chrome: "A · B · C" meta strings, "WORD — fragment" labels, "→" appended to every link, monospace as a "tech" costume.
+- Cream background + serif display + terracotta accent as an unchosen default; emoji or unicode glyphs as icons; stock or AI people.
+
+## Craft floor (check on every visual change)
+- Contrast: body ≥4.5:1, large ≥3:1; secondary text on coloured surfaces tinted from that hue, never plain grey.
+- Spacing: tight groups, generous separation, more space above a heading than below.
+- Type: body measure 65–75ch, display ≤6rem, tracking ≥ -0.04em, balanced headings, clear scale steps; test real BM and EN copy at 390px and 1280px (BM runs longer).
+- States: hover, focus-visible, disabled, empty, error; tap targets ≥44px; tabular numerals for figures.
+- Browser surfaces themed: selection colour, focus ring, underline offset.
 
 ## Wow, done right
 Wow = a moment that makes the visitor think *"these people are serious, this is real, and I can do this"*, and it still loads fast. Each idea fits this site's stack. Rate any idea you propose with **Impact / Effort / Speed cost / Needs**.
