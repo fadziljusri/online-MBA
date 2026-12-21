@@ -26,7 +26,9 @@ import sys
 from html.parser import HTMLParser
 
 # The live address. Change this one line if the site moves to a custom domain.
-SITE_URL = os.environ.get("SITE_URL", "https://mbaservices.netlify.app").rstrip("/")
+# Netlify previews use their own address, so share images and links on a preview show the preview's files
+_preview = os.environ.get("DEPLOY_PRIME_URL") if os.environ.get("CONTEXT") not in (None, "production") else None
+SITE_URL = (os.environ.get("SITE_URL") or _preview or "https://mbaservices.netlify.app").rstrip("/")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "site")
