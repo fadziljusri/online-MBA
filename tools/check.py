@@ -9,6 +9,7 @@
 3. Checks every BUILT page (/ and /en/): title, description, one <h1>, canonical/hreflang,
    social tags, structured data, no leftover other-language text, price consistency.
 4. Performance budget: image sizes, first-load weight, no third-party scripts.
+   JavaScript syntax check (when Node.js is available).
 5. Writing: banned "AI-sounding" phrases and em dashes (warnings).
 
 ERROR = must fix before the PR. WARNING = tell the owner in plain words.
@@ -17,6 +18,8 @@ Exit code 1 if there are errors.
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from html.parser import HTMLParser
@@ -311,6 +314,27 @@ def check_built(path, url, lang, banned):
         warn(where, f"em dash (—) in “…{visible[s:m.end() + 40]}…”: rewrite as two sentences or use a comma/colon")
 
 
+def check_scripts(path, where):
+    """Syntax-check the page's own JavaScript (needs Node.js; skipped with a warning if missing).
+    One typo here silently breaks the planner, the form and the video, so it's an ERROR."""
+    node = shutil.which("node")
+    if not node:
+        warn(where, "Node.js not found: couldn't check the page's JavaScript for typos")
+        return
+    with open(path, encoding="utf-8") as f:
+        scripts = re.findall(r"<script>(.*?)</script>", f.read(), re.S)
+    for i, code in enumerate(scripts):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as t:
+            t.write(code)
+        try:
+            r = subprocess.run([node, "--check", t.name], capture_output=True, text=True, timeout=30)
+        finally:
+            os.unlink(t.name)
+        if r.returncode:
+            msg = next((l for l in r.stderr.splitlines() if "Error" in l), r.stderr.strip()[:200])
+            err(where, f"JavaScript error in <script> #{i + 1}: {msg} (the page's interactive parts would stop working)")
+
+
 def check_images():
     for d, _, files in os.walk(SRC):
         for name in files:
@@ -345,7 +369,9 @@ def main():
         for rel, _ in pages:
             for lang in build.LANGS:
                 url = build.page_url(rel, lang)
-                check_built(os.path.join(tmp, url.lstrip("/"), "index.html"), url, lang, banned)
+                built = os.path.join(tmp, url.lstrip("/"), "index.html")
+                check_built(built, url, lang, banned)
+                check_scripts(built, url)
 
     for w in warnings:
         print("WARNING:", w)

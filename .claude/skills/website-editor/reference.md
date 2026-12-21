@@ -14,7 +14,7 @@ Line numbers change after every edit, so **search for the text** instead of trus
 | `.hero` | Headline, fee line, main button, "next intake", 12-month planner | Planner is filled in by JS |
 | `.stats` | Proof band under the hero: big numbers (12 · RM1,250 · MQF 7 · Monthly intake) + MQA register link | Must stay factual; update with the facts below |
 | `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` (also the `.player` background in CSS). Keep the `.player > .vbox > video + .mbar` structure: it powers the **mini player** (video keeps playing in a corner when you scroll away; ↗ returns, × stops). The `.player` must not get a CSS transform/animation or the mini player breaks. |
-| `#graduan` | Scrolling strip of graduate cards + 2 pop-up dialogs (Peter's award, Prakash's MQA letter) | Photos in `graduan/` |
+| `#graduan` | **Two featured stories** (`.feat > .story`: Peter, Prakash, each with kicker line + proof pop-up) → **12 more graduates** (`ul#gwall`: 4-column wall on desktop; swipe strip with `1 / 12` counter + "Lihat semua" grid on phones; quotes cut to 2 lines with "Baca lagi" opening the `#story` pop-up) → `.gcta` "Anda boleh jadi graduan seterusnya" + WhatsApp button | Photos in `graduan/`. Wall photos are zoomed towards the graduate by CSS (`.ph`); the pop-up shows the full photo. The "12" in `#gsub` and the JS counter count the `#gwall` cards automatically except that heading text: update "12 lagi graduan / 12 more graduates" if you add or remove one |
 | `#fees` | Big price + EPF / payment plan / intake facts | |
 | `#subjects` | 12 subjects, one per calendar month + Final Year Paper Project | Subject names are English only (official names) |
 | `#routes` | 3 entry routes (degree / APEL / SPM) | "This is me" buttons pre-select the form |
@@ -69,11 +69,11 @@ Search for each of these and update every hit.
 
 ## Copy-paste patterns
 
-**Add a graduate card** (inside `<ul class="strip">`, in the order he wants):
+**Add a graduate card** (inside `<ul … id="gwall">`, strongest stories first; then update the "12 lagi graduan" count in `#gsub`):
 ```html
-<li><img src="/graduan/firstname.jpg" width="640" height="800" loading="lazy" alt=""><b>Full Name</b><blockquote><span lang="en">&ldquo;English quote.&rdquo;</span><span lang="ms">&ldquo;Petikan BM.&rdquo;</span></blockquote></li>
+<li><span class="ph"><img src="/graduan/firstname.jpg" width="640" height="800" loading="lazy" alt=""></span><b>Full Name</b><blockquote><span lang="en">&ldquo;English quote.&rdquo;</span><span lang="ms">&ldquo;Petikan BM.&rdquo;</span></blockquote><button class="more" type="button"><span lang="en">Read more</span><span lang="ms">Baca lagi</span></button></li>
 ```
-Optional extras (see Peter's card): `<em>` award line, `<p>` extra note, and a `<button class="proof" data-pop="popX">` that opens a `<dialog class="pop" id="popX">`. Copy Peter's dialog and use a unique id.
+A graduate with a document or award as proof belongs in `.feat` as a featured `<article class="story">` (copy Peter's: kicker, `<h3>` name, quote, optional `<p class="note">`, and a `<button class="proof" data-pop="popX">` opening a `<dialog class="pop" id="popX">` with a unique id). Keep featured stories to 2–3.
 Photo: portrait, 640×800 (4:5), under ~100 KB if possible. `alt=""` is intentional because the name is right below the photo.
 
 **Add a FAQ item** (inside `#faq .wrap`, after the last `<details>`):
