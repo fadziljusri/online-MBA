@@ -25,6 +25,11 @@ You ask Claude  →  Claude makes the change  →  You get a PREVIEW link  →  
    - *Site configuration → Build & deploy → Branches and deploy contexts*: **Deploy Previews: Any pull request** is on.
    - *Forms*: form detection is **enabled**. Enquiries from the "Check if you qualify" form appear here under `mba-enquiry`.
    - Optional: *Forms → Form notifications* → add an email notification so each enquiry is also emailed to him.
+5. **Google Search Console** (so Google finds the site, and so he can see what people search):
+   - Go to https://search.google.com/search-console → **Add property** → **URL prefix** → `https://mbaservices.netlify.app/`.
+   - Choose verification method **HTML tag**, copy the `<meta name="google-site-verification" …>` line, and ask Claude (or do it yourself) to add it to the `<head>` of `site/index.html` with the normal preview → deploy flow. Then click **Verify**.
+   - *Sitemaps* → submit `sitemap.xml`.
+   - *Settings → Users and permissions* → **Add user** → his Google email (Full).
 
 ## Part B: One-time setup by the new owner
 
@@ -51,15 +56,19 @@ Write the way you'd brief a person. BM or English both work. Examples:
 - "Remove Rajdeep's testimonial."
 - "Replace the team photo with this one." (attach it)
 
+For anything bigger than a quick fix (a new section, a new page, an idea to get more enquiries), Claude first replies with a **short plan in plain words**, including a recommendation, and asks "Shall I go ahead?". It may also suggest a better way if your idea could slow the site down or put visitors off. You decide.
+
+For a **redesign, a new section or a new page**, Claude works like a design studio: first it shows you **the words** (what each part of the page will say, in BM and English) for your OK, then it describes **the design** in plain words, and only then builds it and sends the preview link.
+
 Claude will:
 1. make the change in **both English and BM**. If you only gave one language, it writes the other and shows it to you to check.
-2. run its safety checks.
+2. run its checks: both languages complete, nothing broken, Google tags correct, images small enough for phones, and no hype or AI-sounding wording.
 3. reply with a short list of what to look at, and **at the end of its message, a preview link** like `https://deploy-preview-12--mbaservices.netlify.app`. Just click it; you don't need to open GitHub or Netlify.
 4. ask you: **"Shall I put this live?"** It never puts anything live without asking you first.
 
 ### Reviewing
 - Open the preview link on your computer **and** your phone.
-- Use the **EN / BM** switch at the top right to check both languages.
+- Use the **EN / BM** switch at the top right to check both languages. The English page is at `/en/`.
 - Not happy? Just reply, e.g. "make the quote shorter" or "wrong photo". Claude updates the same preview link.
 
 ### Putting it live
@@ -73,6 +82,24 @@ Nothing goes live until you say so.
 
 ### Where are the enquiries?
 https://app.netlify.com → *mbaservices* → **Forms** → *mba-enquiry*. Each person who filled in the form is listed there, even if they never pressed send in WhatsApp.
+
+### Getting a review and new ideas
+Ask Claude **"review my website"** or **"macam mana nak buat website ni lagi menarik?"**. It gives you:
+- an honest scorecard (first impression, trust, design, mobile, speed, Google…) with what's working,
+- the top 3–5 improvements ranked by impact and effort, plus 2–3 "wow" ideas, each saying what it needs from you (e.g. photos, real numbers),
+- its recommendation of what to do first.
+- a numbered list of **suggested changes**: what it can do right away, and what it needs from you first. Reply with the numbers you want (e.g. "1, 2, 4" or "all recommended").
+
+Nothing changes until you pick. Then it shows you a plan, and the usual preview → "deploy?" steps follow. If it asks for phone screenshots, it's because it can't see the page the way you do.
+
+### "How is my website doing?"
+Ask Claude exactly that. It will ask you for:
+1. a screenshot from **Google Search Console → Performance** (last 3 months, with the *Queries* list), and
+2. the number of enquiries in **Netlify → Forms**.
+It then explains them in plain words and suggests 1–3 next steps.
+
+### Knowing where enquiries come from
+When you share the website in a Facebook post, ad, WhatsApp group or LinkedIn, ask Claude for a **tracked link**, e.g. `https://mbaservices.netlify.app/?src=facebook-jan`. Each enquiry from that link shows `facebook-jan` in the *source* column in Netlify Forms. No cookies or tracking scripts involved.
 
 ## Tips
 - One topic per session keeps things tidy, for example "change fees" in one session and "add graduate" in another.

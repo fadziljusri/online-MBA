@@ -1,0 +1,145 @@
+# Phrases that make the site sound generic or AI-written. One per line, case-insensitive.
+# Owned by the brand-guidelines skill (single list for the whole repo).
+# tools/check.py warns when any of these appear in the visible text of a built page.
+# A '*' matches any word(s), e.g. "not just * but".
+# Add to this list when you spot a new one. Don't remove entries without a good reason.
+
+## English
+unlock
+unleash
+elevate
+empower
+seamless
+seamlessly
+journey
+embark
+delve
+dive into
+navigate the
+in today's
+fast-paced world
+ever-evolving
+ever-changing
+game-changer
+game changer
+cutting-edge
+world-class
+state-of-the-art
+look no further
+take your career to the next level
+next level
+your dream
+dream career
+transformative
+transform your
+revolutionize
+revolutionise
+holistic
+synergy
+leverage
+robust
+tailored to your needs
+one-stop
+best-in-class
+unparalleled
+unmatched
+second to none
+guaranteed
+100% guaranteed
+don't miss out
+act now
+limited slots
+hurry
+last chance
+not just * but
+whether you're
+it's not about
+imagine a world
+the possibilities are endless
+rest assured
+we've got you covered
+in conclusion
+
+foster
+utilize
+utilise
+facilitate
+streamline
+paradigm shift
+tapestry
+realm
+beacon
+multifaceted
+meticulous
+paramount
+supercharge
+harness
+stands as a testament
+testament to
+pivotal
+plays a vital role
+it's worth noting
+it's important to note
+here's the thing
+at the end of the day
+let's dive in
+what if i told you
+the truth is
+
+next-gen
+next-generation
+innovative
+revolutionary
+game-changing
+cutting edge
+disrupt
+premier
+top-notch
+comprehensive solution
+tailored
+unrivalled
+unrivaled
+elite
+exclusive opportunity
+
+## Bahasa Melayu
+bukan sekadar
+dunia yang serba pantas
+era globalisasi
+era digital ini
+zaman serba moden
+transformasi
+perjalanan anda
+langkah pertama ke arah
+capai impian
+impian anda
+menjadi kenyataan
+peluang keemasan
+peluang terbaik
+jangan lepaskan
+jangan ketinggalan
+tempat terhad
+terhad sahaja
+segera daftar
+daftar sekarang juga
+dijamin
+jaminan lulus
+terbaik di malaysia
+nombor satu
+tiada tandingan
+pakej lengkap
+sehenti
+holistik
+memperkasakan
+merevolusikan
+melonjakkan kerjaya
+ke tahap seterusnya
+jom
+memainkan peranan penting
+tidak dapat dinafikan
+sesungguhnya
+perlu diingat bahawa
+dalam dunia hari ini
+mari kita
+tunggu apa lagi
+rebut peluang
