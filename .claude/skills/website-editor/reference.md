@@ -12,7 +12,7 @@ Line numbers change after every edit, so **search for the text** instead of trus
 |---|---|---|
 | `header` | Brand, menu links, EN/BM switch | Menu links point to the section ids below. The EN/BM switch is two links with `data-switch`; the build sets their URLs, so don't edit those `href`s |
 | `.hero` | Headline, fee line, main button, "next intake", 12-month planner | Planner is filled in by JS |
-| `.award` | MQA accreditation line + link to the MQA register | |
+| `.stats` | Proof band under the hero: big numbers (12 · RM1,250 · MQF 7 · Monthly intake) + MQA register link | Must stay factual; update with the facts below |
 | `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` |
 | `#graduan` | Scrolling strip of graduate cards + 2 pop-up dialogs (Peter's award, Prakash's MQA letter) | Photos in `graduan/` |
 | `#fees` | Big price + EPF / payment plan / intake facts | |
@@ -34,6 +34,7 @@ Search for each of these and update every hit.
 - both `meta … name="description"` and both `og:description`
 - structured data: `"price": "16000"` in the Course offer (the **total**; the checker errors if this total isn't shown on the page)
 - hero lead (EN + MS)
+- `.stats` band "RM1,250"
 - `#fees` big `.price` and the lead under it
 - FAQ "How much does it cost in total?" (EN + MS)
 - JS: `FEE = 1250` (planner "fees so far")
@@ -50,9 +51,10 @@ Search for each of these and update every hit.
 - hero "Next intake" fallback text (EN + MS)
 - `#fees` "A new intake every month" (EN + MS)
 - `.how` step 3 (EN + MS)
+- `.stats` band "Monthly / Bulanan" label
 - JS `nextIntake()` computes the date. Only change its logic if the rule itself changes.
 
-**Programme length (12 months)**: both `<title>`s, both descriptions, both `og:title`s, hero h1, planner heading, structured data `timeToComplete: P12M`.
+**Programme length (12 months)**: both `<title>`s, both descriptions, both `og:title`s, hero h1 (the gold `<em>12 bulan</em>`), `.stats` "12", planner heading and its "you finish in" line (JS: `start.getMonth() + 11`), structured data `timeToComplete: P12M`.
 
 **Provider/accreditation**: award bar (MQA link) and structured data `provider` (Universiti Geomatika Malaysia). Must match the MQA register.
 
