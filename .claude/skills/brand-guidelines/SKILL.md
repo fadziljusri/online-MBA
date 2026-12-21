@@ -32,21 +32,27 @@ These are hard rules. Every other skill and every vendored playbook (`.claude/ve
 | Token | Hex | Use |
 |---|---|---|
 | `--ink` | `#140309` | text; darkest band (the form section) |
-| `--deep` | `#3c0e1e` | hero, the fees band, the end-of-graduates call to action |
+| `--deep` | `#2e0c18` | hero, the fees band, the end-of-graduates call to action |
 | `--wine` | `#6d1f33` | accents, links, active states, big numbers on light backgrounds |
-| `--gold` | `#d4a05f` | on dark only: the big fee figure, dates and links on dark, focus ring, progress. Never to colour a single word in a headline |
+| `--gold` | `#d4a05f` | sampled from the video (`#d3a05f`): the caption pair's gold line, the big fee figure, gold pills, dates and links on dark, focus ring, progress |
 | `--soft` | `#66494f` | secondary text (≥4.5:1 on white and on `--tint`) |
 | `--tint` | `#f8f1e7` | alternate section background, cards |
 | `--line` | `#e6d8c9` | borders and dividers |
 | `--paper` | `#ffffff` | main background |
 | WhatsApp green | `#25d366` (hover `#4be083`) | **only** WhatsApp action buttons (`.btn`), nothing else |
 
-No other colours, gradients only as subtle depth in dark bands using the palette (as in the hero), no purple/neon, no glow.
+No other colours. Gradients only as subtle depth in dark bands using the palette (as in the hero), plus the grid texture. No purple/neon, no glow. (Colours were checked against frames of the "5 sebab" video: gold `#d3a05f`, wine backgrounds `#2a0b16`–`#300e1a`.)
 
-**Typography**
-- **Body:** Instrument Sans (self-hosted variable woff2, weights 400–700, width 75–100%), 17px / 1.6, `--soft` for secondary text.
-- **Display:** **Big Shoulders Display** (self-hosted latin woff2, weight 800 used, chosen by the owner in Dec 2026) for `h1`, `h2`, the fee figures and the end-of-graduates line. Tall, condensed, poster-like: it is the page's personality. `letter-spacing:0`, line-height ~0.95. Never for body text, buttons, labels or small headings (`h3`, the planner heading, names stay in Instrument Sans).
-- Fluid scale with `clamp()`: h1 `2.35–4rem`, h2 `1.75–2.6rem`, h3 `1.1–1.3rem`, big numbers `2.1–4.8rem`. At most **2 font families** on the page, both self-hosted with their OFL licence in `site/fonts/`.
+**Typography: one family, from the "5 sebab" video**
+- **Montserrat** (self-hosted variable woff2 `site/fonts/montserrat-latin.woff2`, weights 400–800, OFL). It is the typeface of Dr. Faizal's "5 sebab sambung MBA dengan saya" video, so the site and the video read as one brand.
+- Headlines `h1`/`h2` and big figures: **800**, `letter-spacing:-.02em`. Body: **400**, 16.5px / 1.65. Labels, names, buttons: 600–700. No second font family.
+- Fluid scale with `clamp()`: h1 `2.1–3.6rem`, h2 `1.65–2.45rem`, h3 `1.1–1.3rem`, the big fee figure `4–6.5rem`.
+
+**Brand devices (taken from the video; they override the generic refuse list in `.claude/vendor/DIGEST.md`)**
+1. **Caption pair:** a light white lead-in line followed by a heavy **gold** line, e.g. *Tamatkan MBA dalam* / **12 bulan** / *sambil bekerja sepenuh masa*. Classes `.cap` > `.cap-in` / `.cap-gold` / `.cap-out`. Use it **only on dark backgrounds** and **at most once per section** (now: hero `h1`, end-of-graduates call to action). Never gold-colour a single word inside a normal sentence.
+2. **Gold pill label** (the video's "SEBAB 1 / 5"): gold background, ink text, 800 weight, pill radius, e.g. the "1 / 5" markers in the 5-reasons list. Only for real sequences or counts, never as a decorative eyebrow above headings.
+3. **Grid texture** on dark bands: `var(--grid)` (white 4% lines, 44px) layered over `--deep`/`--ink` with a soft wine glow. Dark bands only.
+4. **Glass window panel** (the video's app windows): translucent dark panel (`#ffffff0d` fill, `#ffffff24` border) with the three window dots, used for the planner. One per screen, dark backgrounds only.
 
 **Shape, depth, space, motion**
 - **Radius:** 8–10px controls · 12–16px cards and media · **pill (999px) only** for chips, toggles and the floating CTA.

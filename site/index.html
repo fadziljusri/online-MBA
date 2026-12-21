@@ -11,8 +11,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Modular MBA">
 <meta lang="ms" property="og:title" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa">
@@ -51,27 +50,33 @@
 }
 </script>
 <style>
-@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fonts/montserrat-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{
-  --ink:#140309; --deep:#3c0e1e; --soft:#66494f; --line:#e6d8c9; --paper:#fff; --tint:#f8f1e7;
+  --ink:#140309; --deep:#2e0c18; --soft:#66494f; --line:#e6d8c9; --paper:#fff; --tint:#f8f1e7;
   --wine:#6d1f33; --gold:#d4a05f;
   --gap:clamp(56px,9vw,104px);
+  --grid:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* Taps: no blue flash on phones; a small press-down instead */
 :is(.btn,.pick,.proof,.months button,.langs a,.gnav button,.mbar button,#play svg,summary){transition:transform .12s}
 :is(.btn,.pick,.months button,.langs a,.gnav button,.mbar button):active{transform:scale(.97)}
-body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.65}
 /* Language switch: only the active language is shown */
 html[lang=en] [lang=ms],html[lang=ms] [lang=en]{display:none}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 h1,h2,h3{line-height:1.1;text-wrap:balance}
-/* Display: Big Shoulders Display (headlines, big figures). Body: Instrument Sans. See brand-guidelines. */
-h1,h2,.price,.bill .sum2 dd,.gcta p{font-family:"Big Shoulders Display","Instrument Sans",system-ui,sans-serif;font-weight:800;letter-spacing:0}
-h1{font-size:clamp(3rem,7.4vw,5.4rem);line-height:.95}
-h2{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:.98}
+/* Type: Montserrat, taken from the "5 sebab" video. Headlines 800, body 400. See brand-guidelines. */
+h1,h2,.price,.bill .sum2 dd{font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08}
+h2{font-size:clamp(1.65rem,3.3vw,2.45rem);line-height:1.12}
+h3{font-weight:700}
+/* The video's caption device: a light white lead-in, then a heavy gold line (dark backgrounds only) */
+.cap{display:block}
+.cap-in{display:block;font-weight:400;font-size:.52em;letter-spacing:0;line-height:1.3;margin-bottom:.15em}
+.cap-gold{display:block;color:var(--gold);font-size:1.45em;line-height:1}
+.cap-out{display:block;margin-top:.15em}
 ::selection{background:var(--gold);color:var(--ink)}
 h3{font-size:1.2rem}
 p{max-width:62ch;text-wrap:pretty}
@@ -100,30 +105,31 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
 .hero h1{color:var(--tint)}
 .hero .lead,.hero .next{color:#e6d3c8}
 .hero .next strong{color:var(--gold)}
-.hero{background:radial-gradient(70rem 36rem at 88% -10%,#6d1f3399 0%,transparent 62%),radial-gradient(40rem 30rem at -10% 110%,#140309aa 0%,transparent 60%),var(--deep);padding-block:clamp(40px,6vw,80px)}
+.hero{background:var(--grid),radial-gradient(70rem 36rem at 88% -10%,#6d1f3380 0%,transparent 62%),radial-gradient(40rem 30rem at -10% 110%,#140309aa 0%,transparent 60%),var(--deep);padding-block:clamp(40px,6vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,68px);align-items:center}
 .hero .lead{font-size:1.15rem;margin-block:20px 28px}
 .next{margin-top:16px;color:var(--soft);font-size:.98rem}
 .next strong{color:var(--ink)}
 .mq{margin-top:22px;padding-top:16px;border-top:1px solid #ffffff26;color:#e6d3c8;font-size:.95rem;max-width:46ch}
 .mq a{color:var(--gold);white-space:nowrap}
-.planner{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,28px);box-shadow:0 24px 60px -28px #000c}
-.planner h2{font-family:"Instrument Sans",system-ui,sans-serif;font-size:1.25rem;font-weight:700;font-stretch:100%;line-height:1.15;letter-spacing:0}
-.planner>p{color:var(--soft);font-size:.96rem;margin:6px 0 16px}
+.planner{background:#ffffff0d;border:1px solid #ffffff24;border-radius:16px;padding:clamp(18px,2.6vw,28px);box-shadow:0 24px 60px -28px #000c;color:var(--tint)}
+.planner::before{content:"";display:block;width:10px;height:10px;margin-bottom:16px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
+.planner h2{font-family:Montserrat,system-ui,sans-serif;font-size:1.25rem;font-weight:700;font-stretch:100%;line-height:1.15;letter-spacing:0}
+.planner>p{color:#e6d3c8;font-size:.95rem;margin:6px 0 16px}
 .months{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.months button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;padding:10px 4px;min-height:58px;cursor:pointer;transition:background .18s,color .18s}
+.months button{border:1px solid #ffffff24;border-radius:8px;background:#ffffff0a;color:var(--tint);font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;padding:10px 4px;min-height:58px;cursor:pointer;transition:background .18s,color .18s}
 .months small{display:block;font-weight:400;font-size:.8rem;margin-top:3px;white-space:nowrap}
 @media(max-width:420px){.months button{padding-inline:0}.months small{font-size:.75rem}}
 .months button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 .months button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.sum{display:flex;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.sum span{color:var(--soft);font-size:.92rem;display:block}
+.sum{display:flex;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff24}
+.sum span{color:#e6d3c8;font-size:.9rem;display:block}
 .sum strong{font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .sum div:last-child{text-align:right}
-.track{height:6px;margin-top:16px;background:var(--line);border-radius:3px;overflow:hidden}
+.track{height:6px;margin-top:16px;background:#ffffff1f;border-radius:3px;overflow:hidden}
 .track i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));transform-origin:left;transform:scaleX(.25);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.finish{margin-top:12px;font-size:.95rem;color:var(--soft)}
-.finish strong{color:var(--wine)}
+.finish{margin-top:12px;font-size:.92rem;color:#e6d3c8}
+.finish strong{color:var(--gold)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .btn{width:100%}}
 
 
@@ -149,17 +155,17 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
 @media(max-width:820px){.vbox.mini{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.vbox.mini{animation:none}}
-.why ol{padding-left:1.4em;margin:22px 0 28px;font-size:1.08rem}
-.why li{padding:7px 0 7px 6px}
-.why li::marker{font-weight:700;color:var(--wine)}
+.why ol{list-style:none;padding:0;margin:22px 0 28px;font-size:1.05rem;counter-reset:r}
+.why li{counter-increment:r;display:flex;align-items:center;gap:14px;padding:8px 0}
+.why li::before{content:counter(r) " / 5";flex:none;min-width:58px;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:.82rem;text-align:center;font-variant-numeric:tabular-nums}
 .why .lead{margin:-12px 0 24px}
 @media(max-width:720px){.why .wrap{grid-template-columns:1fr}.player{width:min(100%,320px);margin-inline:auto}.why .btn{display:none}.why ol{margin-bottom:0}.why .lead{margin:14px 0 0}}
 
-.fees{background:var(--deep);color:var(--tint)}
+.fees{background:var(--grid),radial-gradient(60rem 30rem at 100% 0%,#6d1f3366,transparent 60%),var(--deep);color:var(--tint)}
 .fees h2{color:var(--tint)}
 .fees .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
 .price{font-size:clamp(4rem,10vw,6.5rem);line-height:.9;margin-top:22px;color:var(--gold)}
-.price>span{display:block;margin-top:6px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:1.05rem;font-weight:600;color:#e6d3c8}
+.price>span{display:block;margin-top:8px;font-size:1rem;font-weight:500;letter-spacing:0;color:#e6d3c8}
 .bill{margin-top:28px;border-top:1px solid #ffffff26;max-width:440px}
 .bill>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff1f}
 .bill dt{color:#e6d3c8}
@@ -183,7 +189,7 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
 .su{font-weight:600}
 .project{max-width:none;margin-top:24px;background:var(--tint);border-radius:10px;padding:16px 20px}
 @media(max-width:760px){.slist{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
-.planner .subject{color:var(--ink);font-size:1rem;margin:16px 0 0;min-height:3.2em}
+.planner .subject{color:var(--tint);font-size:1rem;margin:16px 0 0;min-height:3.2em}
 .subject strong{display:block}
 
 .how,.faq{background:var(--tint)}
@@ -235,16 +241,28 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
 .gnav button:hover{background:var(--wine);color:#fff}
 .gnav button:disabled{opacity:.35;cursor:default;background:#fff;color:var(--wine)}
 @media(hover:hover) and (min-width:700px){.gnav{display:flex}}
-.gwall{margin-top:18px}
-.gwall img{cursor:pointer}
-.gwall blockquote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gwall{margin-top:18px;gap:20px;scrollbar-width:none;scroll-behavior:smooth}
+.gwall::-webkit-scrollbar{display:none}
+.gwall li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.gwall img{border-radius:0;aspect-ratio:4/5;object-fit:cover;cursor:pointer}
+.gwall b{margin:0;padding:16px 18px 0}
+.gwall blockquote{margin:6px 0 0;padding:0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gwall .more{align-self:flex-start;margin:auto 18px 14px;padding-top:10px}
+@media(min-width:861px){
+  .gwall{width:min(1120px,100% - 40px);margin-inline:auto;padding:4px 0 18px;scroll-padding-inline:0;scroll-snap-type:x mandatory}
+  .gwall li{flex:0 0 calc((100% - 60px)/4)}
+}
+@media(min-width:600px) and (max-width:860px){.gwall li{flex:0 0 calc((100% - 2*var(--gut) - 40px)/2.4)}}
+@media(prefers-reduced-motion:reduce){.gwall{scroll-behavior:auto}}
 .more{margin-top:4px;padding:6px 0;min-height:36px;border:0;background:none;color:var(--wine);font:inherit;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .more[hidden]{display:none}
-.gcount{display:flex;align-items:center;gap:14px;margin-top:4px;color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
-.gcount i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.gcount{margin-top:6px}
+.gcount i{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
 .gcount b{display:block;height:100%;background:var(--wine);transform-origin:left;transform:scaleX(.08);transition:transform .15s}
-.gcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(32px,5vw,48px);padding:clamp(22px,3vw,30px);border-radius:16px;background:var(--deep)}
-.gcta p{max-width:none;color:var(--tint);font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:700;font-stretch:85%;line-height:1.2}
+.gcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(32px,5vw,48px);padding:clamp(22px,3vw,30px);border-radius:16px;background:var(--grid),var(--deep)}
+.gcta p{max-width:none;color:var(--tint);font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.gcta .cap-in{font-size:.75em}
+.gcta .cap-gold{font-size:1.3em}
 @media(max-width:600px){.gcta .btn{width:100%}}
 .spop .sbody{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
 .spop .sbody img{border:0;border-radius:12px}
@@ -280,7 +298,7 @@ summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--wine)}
 details[open] summary::after{content:"\2212"}
 details p{padding-bottom:20px;color:var(--soft)}
 
-.ask{background:var(--ink);color:#fff}
+.ask{background:var(--grid),var(--ink);color:#fff}
 .ask .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:start}
 .ask h2{color:var(--tint)}.ask .lead{color:#e6d3c8}
 .ask .lead a{color:var(--gold);white-space:nowrap}
@@ -341,7 +359,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1><span lang="en">Finish your MBA in 12 months while working full-time</span><span lang="ms">Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa</span></h1>
+      <h1><span lang="en" class="cap"><span class="cap-in">Finish your MBA in</span><span class="cap-gold">12 months</span><span class="cap-out">while working full-time</span></span><span lang="ms" class="cap"><span class="cap-in">Tamatkan MBA dalam</span><span class="cap-gold">12 bulan</span><span class="cap-out">sambil bekerja sepenuh masa</span></span></h1>
       <p class="lead"><span lang="en">100% online. One module a month, RM1,250 per module, and you pay as you go.</span><span lang="ms">100% dalam talian. Satu modul sebulan, RM1,250 setiap modul, dan bayar ikut modul.</span></p>
       <a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a>
       <p class="next"><span lang="en">Next intake:</span><span lang="ms">Intake seterusnya:</span> <strong id="intake"><span lang="en">second Saturday of the month</span><span lang="ms">Sabtu kedua setiap bulan</span></strong></p>
@@ -390,7 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       </article>
     </div>
     <div class="gbar">
-      <h3 id="gsub"><span lang="en">12 more graduates</span><span lang="ms">12 lagi graduan</span></h3>
+      <h3 id="gsub"><span lang="en">More graduate stories</span><span lang="ms">Lebih ramai kisah graduan</span></h3>
       <div class="gnav"><button type="button" data-dir="-1"><span class="sr"><span lang="en">Previous graduates</span><span lang="ms">Graduan sebelumnya</span></span><span aria-hidden="true">&larr;</span></button><button type="button" data-dir="1"><span class="sr"><span lang="en">More graduates</span><span lang="ms">Lebih ramai graduan</span></span><span aria-hidden="true">&rarr;</span></button></div>
     </div>
   </div>
@@ -409,9 +427,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <li><img src="/graduan/fauzi.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohammad Fauzi bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed really helped me a lot as my MBA supervisor.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed memang banyak membantu sebagai supervisor MBA saya.&rdquo;</span></blockquote><button class="more" type="button"><span lang="en">Read more</span><span lang="ms">Baca lagi</span></button></li>
   </ul>
   <div class="wrap">
-    <div class="gcount" aria-hidden="true"><span id="gnum">1 / 12</span><i><b id="gprog"></b></i></div>
+    <div class="gcount" aria-hidden="true"><i><b id="gprog"></b></i></div>
     <div class="gcta">
-      <p><span lang="en">You could be our next graduate.</span><span lang="ms">Anda boleh jadi graduan seterusnya.</span></p>
+      <p><span lang="en" class="cap"><span class="cap-in">You could be our</span><span class="cap-gold">next graduate.</span></span><span lang="ms" class="cap"><span class="cap-in">Anda boleh jadi</span><span class="cap-gold">graduan seterusnya.</span></span></p>
       <a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a>
     </div>
   </div>
@@ -705,14 +723,13 @@ document.querySelectorAll('.pop').forEach(d => {
 // Graduates carousel: counter, arrows (desktop), "Read more" pop-up (tap a photo works too)
 const wall = $('#gwall'), gcards = [...wall.children];
 function gcount() {
-  const max = wall.scrollWidth - wall.clientWidth, step = gcards[1].offsetLeft - gcards[0].offsetLeft;
-  $('#gnum').textContent = Math.min(gcards.length, Math.round(wall.scrollLeft / step) + 1) + ' / ' + gcards.length;
+  const max = wall.scrollWidth - wall.clientWidth;
   $('#gprog').style.transform = `scaleX(${max > 0 ? Math.max(1 / gcards.length, wall.scrollLeft / max) : 1})`;
   $$('.gnav button').forEach(b => b.disabled = b.dataset.dir < 0 ? wall.scrollLeft < 4 : wall.scrollLeft > max - 4);
 }
 wall.addEventListener('scroll', gcount, { passive: true });
 $$('.gnav button').forEach(b => b.onclick = () => {
-  const step = gcards[1].offsetLeft - gcards[0].offsetLeft, perView = Math.max(1, Math.floor(wall.clientWidth / step));
+  const step = gcards[1].offsetLeft - gcards[0].offsetLeft, perView = Math.max(1, Math.round((wall.clientWidth + 20) / step));
   wall.scrollBy({ left: b.dataset.dir * step * perView, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 function clampCheck() {   // "Read more" only where the quote is actually cut off

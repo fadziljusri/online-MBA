@@ -11,8 +11,8 @@ Line numbers change after every edit, so **search for the text** instead of trus
 | Section (id) | What it is | Notes |
 |---|---|---|
 | `header` | Brand, menu links, EN/BM switch | Menu links point to the section ids below. The EN/BM switch is two links with `data-switch`; the build sets their URLs, so don't edit those `href`s |
-| `.hero` | Headline, fee line, main button, "next intake", **MQA proof line** (`.mq`, with the register link), 12-month planner | Planner is filled in by JS. The proof line is the first-screen trust signal; keep it |
-| `#graduan` | **Two featured stories** (`.feat > .story`: Peter, Prakash, each with kicker line + proof pop-up) → **12 more graduates** (`ul#gwall`: a carousel on all screens, with ← → arrows on desktop, swipe on phones, and a `1 / 12` counter; quotes cut to 2 lines with "Baca lagi" opening the `#story` pop-up) → `.gcta` "Anda boleh jadi graduan seterusnya" + WhatsApp button | Photos in `graduan/`. Photos are shown uncropped (4:5); don't crop or zoom faces, as the owner prefers the full convocation photo. The "12" in `#gsub` and the JS counter count the `#gwall` cards automatically except that heading text: update "12 lagi graduan / 12 more graduates" if you add or remove one |
+| `.hero` | Headline in the **caption pair** style (`.cap-in` / `.cap-gold` / `.cap-out`, see brand-guidelines), fee line, main button, "next intake", **MQA proof line** (`.mq`, with the register link), 12-month planner (dark **glass window panel**) | Planner is filled in by JS. The proof line is the first-screen trust signal; keep it |
+| `#graduan` | **Two featured stories** (`.feat > .story`: Peter, Prakash, each with kicker line + proof pop-up) → **More graduate stories** (`ul#gwall`: a carousel of white cards, photo on top; desktop shows exactly 4 whole cards and ← → arrows page by 4; phones swipe with a peek of the next card; a progress line, no numbers; quotes cut to 2 lines with "Baca lagi" opening the `#story` pop-up) → `.gcta` "Anda boleh jadi graduan seterusnya" + WhatsApp button | Photos in `graduan/`. Photos are shown uncropped (4:5); don't crop or zoom faces, as the owner prefers the full convocation photo. The heading "Lebih ramai kisah graduan / More graduate stories" has no count, so adding or removing a card needs no other change |
 | `#why` | 1-minute video + "5 reasons" list | Video `5-sebab-mba.mp4`, cover `5-sebab-cover.jpg` (also the `.player` background in CSS). Keep the `.player > .vbox > video + .mbar` structure: it powers the **mini player** (video keeps playing in a corner when you scroll away; ↗ returns, × stops). The `.player` must not get a CSS transform/animation or the mini player breaks. |
 | `#routes` | 3 entry routes (degree / APEL / SPM) | "This is me" buttons pre-select the form |
 | `#fees` | **Dark band**: headline, huge `RM1,250 / modul`, a breakdown list (`.bill`: 12 × RM1,250 = RM15,000 · registration RM1,000 · **total RM16,000**) + EPF / payment plan / intake facts | The page's mid-scroll high point. Keep the breakdown arithmetic right |
@@ -65,7 +65,7 @@ Search for each of these and update every hit.
 
 ## Copy-paste patterns
 
-**Add a graduate card** (inside `<ul … id="gwall">`, strongest stories first; then update the "12 lagi graduan" count in `#gsub`):
+**Add a graduate card** (inside `<ul … id="gwall">`, strongest stories first):
 ```html
 <li><img src="/graduan/firstname.jpg" width="640" height="800" loading="lazy" alt=""><b>Full Name</b><blockquote><span lang="en">&ldquo;English quote.&rdquo;</span><span lang="ms">&ldquo;Petikan BM.&rdquo;</span></blockquote><button class="more" type="button"><span lang="en">Read more</span><span lang="ms">Baca lagi</span></button></li>
 ```

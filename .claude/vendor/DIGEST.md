@@ -20,6 +20,8 @@ A one-page distillation of the vendored packs (`frontend-design`, `taste-skill`,
 - **Motion:** one orchestrated moment beats scattered effects. Identical fade-up on every section and hover effects on every card read as AI-generated. Motion that answers an action (open, expand, confirm) is welcome. Reduced motion goes straight to the result.
 
 ## C. Refuse list (impeccable craft-floor, frontend-design, taste): don't use unless the brief truly earns it
+**Exception:** the brand devices defined in `brand-guidelines` (caption pair, gold pill, grid texture, glass window panel) come from the owner's own video. They are the brand, so use them exactly as defined there, and keep everything else on this list out.
+
 - Accenting a single word in a headline with colour/italic/bold; ALL-CAPS labels; **eyebrow/kicker labels above headings**; section numbers 01/02/03 (only for real sequences).
 - The "hero-metric" template (big number + small label + stat row + accent); identical icon+heading+text **card trios/grids**; nested cards.
 - Gradient text; glass/blur as decoration; glow halos; a coloured **bar down one side** of a box; hard offset shadows; one radius and one grey shadow on everything.
