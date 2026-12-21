@@ -81,6 +81,14 @@ Nothing goes live until you say so.
 ### Where are the enquiries?
 https://app.netlify.com → *mbaservices* → **Forms** → *mba-enquiry*. Each person who filled in the form is listed there, even if they never pressed send in WhatsApp.
 
+### Getting a review and new ideas
+Ask Claude **"review my website"** or **"macam mana nak buat website ni lagi menarik?"**. It gives you:
+- an honest scorecard (first impression, trust, design, mobile, speed, Google…) with what's working,
+- the top 3–5 improvements ranked by impact and effort, plus 2–3 "wow" ideas, each saying what it needs from you (e.g. photos, real numbers),
+- its recommendation of what to do first.
+
+Nothing changes until you pick. Then it shows you a plan, and the usual preview → "deploy?" steps follow. If it asks for phone screenshots, it's because it can't see the page the way you do.
+
 ### "How is my website doing?"
 Ask Claude exactly that. It will ask you for:
 1. a screenshot from **Google Search Console → Performance** (last 3 months, with the *Queries* list), and

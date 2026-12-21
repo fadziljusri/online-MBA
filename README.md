@@ -7,13 +7,14 @@ Landing page for the Modular MBA (100% online, 12 months, pay per module), in Ba
 ## How to make changes
 **Non-technical owners:** see **[HANDOVER.md](HANDOVER.md)**. You ask Claude (Claude Desktop → Code tab), it plans if needed, shows you a preview link, and puts it live when you say yes.
 
-Under the hood, Claude follows three skills in [`.claude/skills/`](.claude/skills/):
+Under the hood, Claude follows four skills in [`.claude/skills/`](.claude/skills/):
 
 | Skill | What it covers |
 |---|---|
 | [`website-editor`](.claude/skills/website-editor/SKILL.md) | The flow: brief & plan → build → quality gates → preview → ask → deploy / undo. Page map in `reference.md`. |
 | [`writing-style`](.claude/skills/writing-style/SKILL.md) | BM/EN copy: specific, honest, no AI-sounding wording. `banned-phrases.txt` is checked automatically. |
 | [`seo-performance`](.claude/skills/seo-performance/SKILL.md) | Titles, headings, structured data, speed budget, sharing previews, reach playbook, Search Console reviews, custom domain. Keyword map in `keywords.md`. |
+| [`site-review`](.claude/skills/site-review/SKILL.md) | Critique on request: scorecard, prioritised recommendations with impact × effort, wow ideas. `design-guide.md` = design system + quality bar used for every layout change. |
 
 ## What's in this repo
 

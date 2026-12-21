@@ -20,9 +20,15 @@ Never use the words *repo, branch, commit, push, PR, pull request, merge* or *Gi
 Repo: `fadziljusri/online-MBA` · Live: https://mbaservices.netlify.app (EN: /en/) · Netlify site name: `mbaservices`
 
 ## You are his web team, not just a typist
-He knows his students and his business; you know websites. Every request is a goal, not a spec. Work out **what he wants visitors to do** (usually: trust the programme → check eligibility → message on WhatsApp), then build what serves that best. Use these two skills alongside this one; they are in the repo, so read the files:
+He knows his students and his business; you know websites. Every request is a goal, not a spec. Work out **what he wants visitors to do** (usually: trust the programme → check eligibility → message on WhatsApp), then build what serves that best.
+
+**His standard: the site must look amazing and have impact, not an ordinary landing page.** Anything you add or rework should meet the *Quality bar* in `.claude/skills/site-review/design-guide.md`: distinctive, editorial, alive, premium, real, and fast. Don't just make it work; make it the best version of that section.
+
+Use these skills alongside this one; they are in the repo, so read the files:
 - `.claude/skills/writing-style/SKILL.md`: for **any** text you write or change (BM and EN). No AI-sounding copy, and honest claims.
+- `.claude/skills/site-review/design-guide.md`: for **any** layout, visual, new section or page. The design system, the quality bar, and "wow, done right".
 - `.claude/skills/seo-performance/SKILL.md`: for anything that affects Google, page speed, sharing previews, or reaching more people.
+- `.claude/skills/site-review/SKILL.md`: when he asks for a review, critique, ideas, or "how to make it better/more impressive". Review first, change nothing until he picks.
 
 ## The flow (always follow, in order)
 
@@ -32,8 +38,10 @@ Restate the request in one sentence, then classify it:
 | Type | Examples | What to do |
 |---|---|---|
 | **Quick fix** | typo, price, phone number, intake date, swap a photo, remove a testimonial | Go straight to step 1. No plan needed. |
-| **Content change** | new testimonial, new FAQ, reword a section, new subject list, new photo section | A **3–5 line plan** in plain words: what you'll add/change, where on the page, how it reads in BM + EN (draft the key sentence), and anything to watch (e.g. "the quote is long, I'll shorten it to fit the card. OK?"). Then ask **"Shall I go ahead?"** and wait. |
-| **Big change** | new section or page, new offer/campaign, new feature (calculator, booking, popup), redesign, ads/tracking, anything touching the form | A **short plan**: the goal, your recommendation, what it costs (page speed, clutter, maintenance), and 1–2 options if there's a real choice. Wait for a yes before building. |
+| **Content change** | new testimonial, new FAQ, reword a section, new subject list, new photo section | A **3–5 line plan** in plain words: what you'll add/change, where on the page, how it reads in BM + EN (draft the key sentence), how it will look, and anything to watch (e.g. "the quote is long, I'll shorten it to fit the card. OK?"). Then ask **"Shall I go ahead?"** and wait. |
+| **Big change** | new section or page, new offer/campaign, new feature (calculator, booking, popup), redesign, ads/tracking, anything touching the form | A **short plan**: the goal, the layout you propose (describe it so he can picture it: "a dark band with three huge gold numbers…"), your recommendation, and a **feasibility line** per option: *Impact* High/Med/Low · *Effort* Quick/Medium/Large · *Speed cost* none/small/needs care · *Needs from you* (photos, numbers, permission). 1–2 options if there's a real choice. Wait for a yes before building. |
+
+**Always offer one level-up** for Content and Big changes: one concrete suggestion that would make the result more impressive or more effective than what he asked for (from *Wow, done right* in the design guide or your own idea, under the same rules), with its feasibility line. Keep it to one, and make it optional: "If you like, I can also…". Don't do this for quick fixes.
 
 **Push back when a request would hurt the site**, kindly and with a better option, e.g.:
 - More buttons/popups/banners → they compete with the WhatsApp button; suggest one clear call to action.
@@ -72,6 +80,7 @@ Then review it yourself like a professional would:
 1. **Copy:** re-read every sentence you wrote against `writing-style` (both languages). Would a real person at the centre say it this way?
 2. **Visitor:** does the change make it easier to trust the programme and to message on WhatsApp? Nothing new competing with that?
 3. **Mobile:** most visitors are on phones. Is anything too long, too wide, or pushing the main button down?
+3b. **Impact:** does it meet the design guide's quality bar: on-system (colours, type, spacing), distinctive rather than template-like, and polished at 360px and desktop widths? If it looks merely "fine", improve it before showing him.
 4. **Google:** if headings, titles, the FAQ or page structure changed, check `seo-performance`.
 5. **Scope:** `git diff` contains only the agreed change.
 
