@@ -54,7 +54,8 @@ Write the way you'd brief a person. BM or English both work. Examples:
 Claude will:
 1. make the change in **both English and BM**. If you only gave one language, it writes the other and shows it to you to check.
 2. run its safety checks.
-3. send you a **preview link** like `https://deploy-preview-12--mbaservices.netlify.app`, plus a short list of what to look at.
+3. reply with a short list of what to look at, and **at the end of its message, a preview link** like `https://deploy-preview-12--mbaservices.netlify.app`. Just click it; you don't need to open GitHub or Netlify.
+4. ask you: **"Shall I put this live?"** It never puts anything live without asking you first.
 
 ### Reviewing
 - Open the preview link on your computer **and** your phone.
@@ -62,7 +63,7 @@ Claude will:
 - Not happy? Just reply, e.g. "make the quote shorter" or "wrong photo". Claude updates the same preview link.
 
 ### Putting it live
-When the preview looks right, reply **"deploy"** (or "go live" / "ok naikkan"). It's live at https://mbaservices.netlify.app in about a minute. Claude confirms when it's done.
+When the preview looks right and Claude asks "Shall I put this live?", reply **"yes"** (or "deploy" / "ok naikkan"). It's live at https://mbaservices.netlify.app in about a minute. Claude confirms when it's done.
 
 Nothing goes live until you say so.
 
