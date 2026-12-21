@@ -41,7 +41,7 @@ Goal: when a working Malaysian searches for an MBA they can do without a degree,
 ## "How is my website doing?"
 Claude can't log into Google or Netlify, so ask him for:
 1. **Google Search Console** → *Performance* → last 3 months: a screenshot of the chart **and** the *Queries* table (or "Export").
-2. **Netlify** → *Forms* → `mba-enquiry`: how many enquiries this month, and the `source` column if he's using tracked links.
+2. **His enquiry emails** (Netlify emails him each form submission; he has no Netlify login): roughly how many this month, and the *source* shown in them if he's using tracked links.
 
 Then explain in plain words: how many times the site appeared in Google (impressions), how many people clicked, the top searches, and where enquiries came from. Suggest **1–3 concrete next actions**, e.g. "people search 'MBA KWSP' but we only mention EPF once; shall I add an FAQ about using KWSP?", "the English page gets no clicks; let's improve its title". Never invent numbers. If he can't get the data, say what to look for and stop there.
 
