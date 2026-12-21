@@ -57,6 +57,3 @@ The form only saves to Netlify Forms on a real Netlify deploy (preview or live).
 - Every pull request gets a Netlify **Deploy Preview** (`deploy-preview-<N>--mbaservices.netlify.app`, plus `/en/`).
 - Merging into `master` publishes to the live site automatically. `master` is protected; changes go in through pull requests only.
 - Roll back: revert the PR (say "undo the last change" to Claude), or in Netlify → Deploys → *Publish deploy* on an older deploy.
-
-## History
-Earlier versions of this site were a Nuxt 2 + Tailwind template (by rsurya99 / irvanmoses); that code is in the git history before the `replace-static-site` change.
