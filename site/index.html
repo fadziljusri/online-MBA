@@ -89,18 +89,30 @@ section{padding-block:var(--gap)}
 .btn svg{width:22px;height:22px;flex:none}
 
 
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
-.brand{font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #ffffff1a}
+header .wrap{position:relative;display:flex;align-items:center;gap:26px;min-height:68px}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--tint);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--gold)}
 .menu{display:flex;gap:24px}
-.menu a{color:var(--soft);text-decoration:none;font-size:.97rem;white-space:nowrap}
-.menu a:hover{color:var(--wine)}
-.langs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--tint)}
-.langs a{display:grid;place-items:center;min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;color:var(--soft);font-weight:600;font-size:.88rem;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
-.langs a:hover{color:var(--wine)}
-.langs a[aria-current]{background:var(--ink);color:#fff}
-@media(max-width:1080px){header .wrap{gap:18px}.menu{gap:16px}.menu a{font-size:.92rem}}
-@media(max-width:940px){.menu{display:none}}
+.menu a{color:#e6d3c8;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.menu a:hover{color:var(--gold)}
+.langs{display:flex;gap:2px;padding:3px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0d}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;color:#e6d3c8;font-weight:700;font-size:.88rem;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+.langs a:hover{color:var(--gold)}
+.langs a[aria-current]{background:var(--gold);color:var(--ink)}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #ffffff24;border-radius:999px;background:none;color:var(--tint);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media(max-width:1080px){header .wrap{gap:18px}.menu{gap:16px}.menu a{font-size:.9rem}}
+/* Phones: the menu opens as a panel under the header */
+@media(max-width:940px){
+  header .wrap{gap:10px}
+  .menu-btn{display:flex}
+  .menu{display:none;position:absolute;top:100%;left:-20px;right:-20px;flex-direction:column;gap:0;padding:6px 20px 14px;background:var(--deep);border-bottom:1px solid #ffffff1a;box-shadow:0 16px 36px -10px #140309a6}
+  header.open .menu{display:flex}
+  .menu a{padding:14px 0;font-size:1.05rem;border-bottom:1px solid #ffffff14}
+  .menu a:last-child{border-bottom:0}
+}
+@media(max-width:400px){.brand{font-size:1.05rem}.menu-btn{padding:0 12px}.mb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 .hero h1{color:var(--tint)}
 .hero .lead,.hero .next{color:#e6d3c8}
@@ -351,8 +363,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Modular MBA</a>
-    <nav class="menu" aria-label="Main">
+    <a class="brand" href="#top">Modular <span>MBA</span></a>
+    <nav class="menu" id="menu" aria-label="Main">
       <a href="#graduan"><span lang="en">Testimonials</span><span lang="ms">Testimoni</span></a>
       <a href="#routes"><span lang="en">Entry routes</span><span lang="ms">Syarat kemasukan</span></a>
       <a href="#fees"><span lang="en">Fees</span><span lang="ms">Yuran</span></a>
@@ -364,6 +376,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <a href="/en/" data-switch="en" hreflang="en" title="English">EN</a>
       <a href="/" data-switch="ms" hreflang="ms" title="Bahasa Melayu">BM</a>
     </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mb-t">Menu</span></button>
   </div>
 </header>
 
@@ -699,6 +712,12 @@ for (let i = 1; i <= 12; i++) {
 
 // Each language has its own page (/ and /en/); <html lang> says which one this is
 render();
+
+// Phone menu: opens under the header, closes on a link tap or Escape
+const menuBtn = $('.menu-btn'), setMenu = open => { $('header').classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 $$('[data-route]').forEach(a => a.addEventListener('click', () => {
   $(`input[name=route][value=${a.dataset.route}]`).checked = true;
