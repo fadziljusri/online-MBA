@@ -86,6 +86,7 @@ Ask Claude **"review my website"** or **"macam mana nak buat website ni lagi men
 - an honest scorecard (first impression, trust, design, mobile, speed, Google…) with what's working,
 - the top 3–5 improvements ranked by impact and effort, plus 2–3 "wow" ideas, each saying what it needs from you (e.g. photos, real numbers),
 - its recommendation of what to do first.
+- a numbered list of **suggested changes**: what it can do right away, and what it needs from you first. Reply with the numbers you want (e.g. "1, 2, 4" or "all recommended").
 
 Nothing changes until you pick. Then it shows you a plan, and the usual preview → "deploy?" steps follow. If it asks for phone screenshots, it's because it can't see the page the way you do.
 
