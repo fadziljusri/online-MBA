@@ -47,7 +47,7 @@ Then explain in plain words: how many times the site appeared in Google (impress
 
 ## Reach playbook (honest, low-cost)
 - **Tracked links for posts and ads:** give him links like `https://mbaservices.netlify.app/?src=facebook-jan` (BM) or `…/en/?src=linkedin` (EN). Use short lowercase names, one per channel/campaign. Each enquiry then shows where it came from in Netlify Forms. No tracking pixels needed.
-- **Share preview:** WhatsApp/Facebook use the `og:` tags and `/preview.jpg` (1200×630). After changing them, test with the Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/) and press "Scrape again". WhatsApp caches previews for a while.
+- **Share preview:** WhatsApp/Facebook use the `og:` tags and the per-language share images `/preview.jpg` (BM) and `/preview-en.jpg` (EN), 1200×630, featuring Dr. Faizal. After changing them, test with the Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/) and press "Scrape again". WhatsApp caches previews for a while.
 - **Google Business Profile:** only if there's a real address where students can visit or meet (e.g. the learning centre). It must match reality. A profile for a "service area" business without a storefront is allowed if he serves customers in person.
 - **Content that earns visits:** a few genuinely helpful pages beat many thin ones. Good candidates, each answering one real question with specifics: "APEL T7: syarat, proses dan tempoh", "Guna KWSP untuk sambung MBA", "MBA tanpa ijazah: laluan yang sah". Propose these as "Big change" plans; build them with `writing-style`.
 - **Backlinks, the honest way:** graduates' LinkedIn profiles, alumni posts, and the university's partner listings linking to the site. Never buy links or use link farms or PBNs.

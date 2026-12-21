@@ -18,7 +18,8 @@
 <meta lang="en" property="og:title" content="Finish your MBA in 12 months while working full-time">
 <meta lang="ms" property="og:description" content="100% dalam talian. RM1,250 setiap modul. Intake baharu setiap bulan. Semak kelayakan anda di WhatsApp.">
 <meta lang="en" property="og:description" content="100% online. RM1,250 per module. A new intake every month. Check if you qualify on WhatsApp.">
-<meta property="og:image" content="__SITE_URL__/preview.jpg">
+<meta lang="ms" property="og:image" content="__SITE_URL__/preview.jpg?v=3">
+<meta lang="en" property="og:image" content="__SITE_URL__/preview-en.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -302,10 +303,13 @@ header .wrap{position:relative;display:flex;align-items:center;gap:26px;min-heig
 .team dt{font-weight:700;font-size:1.2rem;line-height:1.3}
 .team dd{margin:4px 0 0;color:var(--wine);font-weight:600}
 .order{margin-top:10px;color:var(--soft);font-size:.92rem}
-.team dd.bio{margin:0;color:inherit;font-weight:400}
-.team .role{margin-top:12px;font-weight:600;color:var(--ink)}
-.team ul{padding-left:20px;margin-top:10px;color:var(--soft)}
-.team li+li{margin-top:6px}
+.lect .wrap{display:grid;grid-template-columns:260px 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.photo{display:block;width:100%;height:auto;border-radius:14px}
+.lect .role{margin-top:12px;font-weight:600}
+.lect ul{padding-left:20px;margin-top:18px;color:var(--soft)}
+.lect li+li{margin-top:7px}
+@media(max-width:700px){.lect .wrap{grid-template-columns:1fr}.photo{width:200px}}
+.faq{background:var(--tint)}
 @media(max-width:760px){.team .wrap{grid-template-columns:1fr}}
 
 
@@ -370,6 +374,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <a href="#fees"><span lang="en">Fees</span><span lang="ms">Yuran</span></a>
       <a href="#subjects"><span lang="en">Subjects</span><span lang="ms">Subjek</span></a>
       <a href="#team"><span lang="en">Mentors</span><span lang="ms">Pembimbing</span></a>
+      <a href="#lecturer"><span lang="en">Lecturer</span><span lang="ms">Pensyarah</span></a>
       <a href="#faq"><span lang="en">FAQ</span><span lang="ms">Soalan lazim</span></a>
     </nav>
     <nav class="langs" aria-label="Language / Bahasa">
@@ -573,16 +578,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <dl>
         <div><dt>Dr. Faizal Jusri, PhD</dt><dd><span lang="en">Learning Centre Manager</span><span lang="ms">Pengurus Pusat Pembelajaran</span></dd></div>
         <div><dt>Dr. Syed Helmy bin Syed Abu Bakar, PhD</dt><dd><span lang="en">Program Director</span><span lang="ms">Pengarah Program</span></dd>
-          <dd class="bio">
-          <p class="role"><span lang="en">Your lecturer, with 28 years in education leadership</span><span lang="ms">Pensyarah anda, dengan 28 tahun pengalaman dalam kepimpinan pendidikan</span></p>
-          <ul>
-          <li><span lang="en">Rose from lecturer to Vice Chancellor</span><span lang="ms">Dari pensyarah hingga Naib Canselor</span></li>
-          <li><span lang="en">Advisory board member for Education Malaysia Global Services (EMGS)</span><span lang="ms">Ahli Lembaga Penasihat untuk Education Malaysia Global Services (EMGS)</span></li>
-          <li><span lang="en">Expert in recruitment, academic excellence and institutional branding</span><span lang="ms">Pakar dalam pengambilan pelajar, kecemerlangan akademik dan penjenamaan institusi</span></li>
-        </ul>
-          </dd>
         </div>
       </dl>
+    </div>
+  </div>
+</section>
+<section class="lect" id="lecturer">
+  <div class="wrap">
+    <img class="photo" src="/dr-syed-helmy.jpg" width="640" height="800" loading="lazy" alt="Dr. Syed Helmy bin Syed Abu Bakar">
+    <div>
+      <h2>Dr. Syed Helmy bin Syed Abu Bakar, PhD</h2>
+      <p class="role"><span lang="en">Your lecturer, with 28 years in education leadership</span><span lang="ms">Pensyarah anda, dengan 28 tahun pengalaman dalam kepimpinan pendidikan</span></p>
+      <ul>
+        <li><span lang="en">Rose from lecturer to Vice Chancellor</span><span lang="ms">Dari pensyarah hingga Naib Canselor</span></li>
+        <li><span lang="en">Advisory board member for Education Malaysia Global Services (EMGS)</span><span lang="ms">Ahli Lembaga Penasihat untuk Education Malaysia Global Services (EMGS)</span></li>
+        <li><span lang="en">Expert in recruitment, academic excellence and institutional branding</span><span lang="ms">Pakar dalam pengambilan pelajar, kecemerlangan akademik dan penjenamaan institusi</span></li>
+      </ul>
     </div>
   </div>
 </section>

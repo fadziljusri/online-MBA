@@ -17,7 +17,8 @@ Line numbers change after every edit, so **search for the text** instead of trus
 | `#routes` | 3 entry routes (degree / APEL / SPM) | "This is me" buttons pre-select the form |
 | `#fees` | **Dark band**: headline, huge `RM1,250 / modul`, a breakdown list (`.bill`: 12 × RM1,250 = RM15,000 · registration RM1,000 · **total RM16,000**) + EPF / payment plan / intake facts | The page's mid-scroll high point. Keep the breakdown arithmetic right |
 | `#subjects` | 12 subjects, one per calendar month + Final Year Paper Project (2 columns on desktop and phones; on phones the month sits above the subject) | Subject names are English only (official names) |
-| `#team` | **The people guiding you**: `team.jpg` first, then Dr. Faizal (Learning Centre Manager / Pengurus Pusat Pembelajaran) and Dr. Syed (Program Director / Pengarah Program) with his bio in `dd.bio` | Dr. Faizal is the "saya" of the page (graduates signature, 5-reasons video). `dr-syed-helmy.jpg` is no longer used on the page |
+| `#team` | **The people guiding you**: `team.jpg` first, then Dr. Faizal (Learning Centre Manager / Pengurus Pusat Pembelajaran) and Dr. Syed (Program Director / Pengarah Program), names and roles only | Dr. Faizal is the "saya" of the page (graduates intro, 5-reasons video) |
+| `#lecturer` | **Dr. Syed Helmy's own section** (kept separate at the owner's request): `dr-syed-helmy.jpg`, name as `h2`, "28 years" role line, 3 bullets | Menu link "Pensyarah / Lecturer" |
 | `#faq` | Questions as `<details>` | |
 | `#ask` | Enquiry form → opens WhatsApp + saves a copy in Netlify Forms, plus **"Cara untuk bermula"** (3 steps, `.ask-next`, gold number pills) and the call-us line. Desktop: steps in the left column beside the form; phones: form first, steps after | **Don't break the form** (see below) |
 | `footer`, `#bar` | Footer, sticky mobile button | |
@@ -52,6 +53,8 @@ Search for each of these and update every hit.
 **Programme length (12 months)**: both `<title>`s, both descriptions, both `og:title`s, hero h1, planner heading and its "you finish in" line (JS: `start.getMonth() + 11`), structured data `timeToComplete: P12M`.
 
 **Provider/accreditation**: hero proof line `.mq` (MQA link) and structured data `provider` (Universiti Geomatika Malaysia). Must match the MQA register.
+
+**Share images**: `preview.jpg` (BM) and `preview-en.jpg` (EN), 1200×630, Dr. Faizal's video cover + the caption headline, set per language with `<meta lang=… property="og:image">` (`?v=3`; bump it when the image changes). Changing price or wording? Re-render them too.
 
 **Domain**: written as `__SITE_URL__` in the source (og:image, structured data). The real address is set once in `tools/build.py` → `SITE_URL`. See `seo-performance` for the custom-domain checklist.
 
