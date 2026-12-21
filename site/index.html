@@ -57,7 +57,10 @@
   --gap:clamp(56px,9vw,104px);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* Taps: no blue flash on phones; a small press-down instead */
+:is(.btn,.pick,.proof,.months button,.langs a,.snav button,.mbar button,#play svg,summary){transition:transform .12s}
+:is(.btn,.pick,.months button,.langs a,.snav button,.mbar button):active{transform:scale(.97)}
 body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
 /* Language switch: only the active language is shown */
 html[lang=en] [lang=ms],html[lang=ms] [lang=en]{display:none}
@@ -251,6 +254,12 @@ fieldset{border:0;padding:0;min-width:0}
 footer{padding:28px 0;color:var(--soft);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .bar{display:none}
+/* Desktop: the same 'Semak kelayakan saya' button floats at the bottom centre after the hero, and hides once the form is on screen */
+@media(min-width:821px){
+  .bar{display:block;position:fixed;left:50%;bottom:24px;z-index:6;transform:translate(-50%,calc(100% + 48px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+  .bar.show{transform:translate(-50%,0);visibility:visible}
+  .bar .btn{padding-inline:30px;border-radius:999px;box-shadow:0 16px 36px -10px #140309a6,0 0 0 4px #ffffffb3}
+}
 @media(max-width:820px){
   .bar{display:block;position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transition:transform .2s,visibility .2s;transform:translateY(100%);visibility:hidden}
   .bar.show{transform:none;visibility:visible}
