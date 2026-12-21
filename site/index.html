@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular MBA: 100% dalam talian, 12 bulan, bayar per modul</title>
+<meta name="description" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa. 100% dalam talian, RM1,250 setiap modul, intake baharu setiap bulan.">
+<meta name="theme-color" content="#3c0e1e">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa">
+<meta property="og:description" content="100% dalam talian. RM1,250 setiap modul. Intake baharu setiap bulan. Semak kelayakan anda di WhatsApp.">
+<meta property="og:image" content="https://mbaservices.netlify.app/preview.jpg"> <!-- change if the domain changes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#140309; --deep:#3c0e1e; --soft:#66494f; --line:#e6d8c9; --paper:#fff; --tint:#f8f1e7;
+  --wine:#6d1f33; --gold:#d4a05f;
+  --gap:clamp(56px,9vw,104px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
+/* Language switch: only the active language is shown */
+html[lang=en] [lang=ms],html[lang=ms] [lang=en]{display:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.6vw,4rem);font-stretch:85%;letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,3.6vw,2.6rem);font-stretch:88%;letter-spacing:-.015em}
+h3{font-size:1.2rem}
+p{max-width:62ch;text-wrap:pretty}
+a{color:var(--wine)}
+section{padding-block:var(--gap)}
+.lead{color:var(--soft);margin-top:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:13px 24px;border:0;border-radius:10px;background:#25d366;color:var(--ink);font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#4be083}
+.btn svg{width:22px;height:22px;flex:none}
+
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
+.brand{font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:24px}
+header nav a{color:var(--soft);text-decoration:none;font-size:.97rem;white-space:nowrap}
+header nav a:hover{color:var(--wine)}
+.langs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:#fff;color:var(--soft);font-family:inherit;font-weight:600;font-size:.92rem;min-width:46px;min-height:44px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:1080px){header .wrap{gap:18px}header nav{gap:16px}header nav a{font-size:.92rem}}
+@media(max-width:940px){header nav{display:none}}
+
+.hero h1{color:var(--tint)}
+.hero .lead,.hero .next{color:#e6d3c8}
+.hero .next strong{color:var(--gold)}
+.hero{background:var(--deep);padding-block:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,68px);align-items:center}
+.hero .lead{font-size:1.15rem;margin-block:20px 28px}
+.next{margin-top:16px;color:var(--soft);font-size:.98rem}
+.next strong{color:var(--ink)}
+.planner{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,28px)}
+.planner h2{font-size:1.25rem;font-stretch:100%;letter-spacing:0}
+.planner>p{color:var(--soft);font-size:.96rem;margin:6px 0 16px}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.months button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;padding:10px 4px;min-height:58px;cursor:pointer;transition:background .18s,color .18s}
+.months small{display:block;font-weight:400;font-size:.8rem;margin-top:3px;white-space:nowrap}
+@media(max-width:420px){.months button{padding-inline:0}.months small{font-size:.75rem}}
+.months button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.months button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.sum{display:flex;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sum span{color:var(--soft);font-size:.92rem;display:block}
+.sum strong{font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.sum div:last-child{text-align:right}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .btn{width:100%}}
+
+.mqa{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.mqa strong{font-size:1.2rem}
+.award{padding-block:26px;border-bottom:1px solid var(--line)}
+
+.why{background:var(--tint)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:clamp(30px,7vw,96px);align-items:center;max-width:920px}
+.player{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--deep)}
+.player video{display:block;width:100%;height:100%;object-fit:cover}
+#play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding:0 0 32px}
+#play svg{width:76px;height:76px;padding:16px;border-radius:50%;background:var(--gold);color:var(--ink)}
+#play:focus-visible{outline-offset:-6px}
+#play[hidden]{display:none}
+.why ol{padding-left:1.4em;margin:22px 0 28px;font-size:1.08rem}
+.why li{padding:7px 0 7px 6px}
+.why li::marker{font-weight:700;color:var(--wine)}
+.why .lead{margin:-12px 0 24px}
+@media(max-width:720px){.why .wrap{grid-template-columns:1fr}.player{width:min(100%,320px);margin-inline:auto}.why .btn{display:none}.why ol{margin-bottom:0}.why .lead{margin:14px 0 0}}
+
+.fees .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px)}
+.price{font-size:clamp(3rem,7vw,4.8rem);font-weight:700;font-stretch:80%;letter-spacing:-.03em;line-height:1;margin-top:22px}
+.facts{border-top:1px solid var(--line)}
+.facts>div{padding:20px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700;font-size:1.1rem}
+.facts dd{margin:4px 0 0;color:var(--soft)}
+@media(max-width:760px){.fees .wrap{grid-template-columns:1fr}}
+
+.subjects{padding-top:0}
+.slist{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:clamp(28px,5vw,64px);border-top:1px solid var(--line)}
+.slist li{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.mo{color:var(--soft)}
+.su{font-weight:600}
+.project{max-width:none;margin-top:24px;background:var(--tint);border-radius:10px;padding:16px 20px}
+@media(max-width:760px){.slist{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+.planner .subject{color:var(--ink);font-size:1rem;margin:16px 0 0;min-height:3.2em}
+.subject strong{display:block}
+
+.routes{background:var(--tint)}
+.route{display:grid;grid-template-columns:1.2fr 1.6fr 215px;gap:12px 32px;align-items:center;background:#fff;border:1px solid var(--line);padding:24px;margin-top:-1px}
+.route:first-child{border-radius:14px 14px 0 0;margin-top:34px}
+.route:last-child{border-radius:0 0 14px 14px}
+.route p{color:var(--soft)}
+.pick{border:2px solid var(--wine);border-radius:9px;color:var(--wine);font-weight:600;text-decoration:none;padding:10px 18px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.pick:hover{background:var(--wine);color:#fff}
+@media(max-width:820px){.route{grid-template-columns:1fr}}
+
+.steps{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--wine);padding-top:16px}
+.steps li::before{content:counter(s);font-weight:700;color:var(--wine);font-size:1.4rem}
+.steps p{color:var(--soft);margin-top:6px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.strip{list-style:none;margin:30px 0 0;--gut:max(20px,calc((100% - 1120px)/2));padding:4px var(--gut) 18px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut)}
+.strip li{flex:0 0 clamp(230px,70vw,264px);scroll-snap-align:start}
+.strip img{display:block;width:100%;height:auto;border-radius:14px}
+.strip blockquote{margin:8px 0 0;color:var(--soft);line-height:1.5}
+.strip b{display:block;margin-top:10px;font-size:1rem;line-height:1.35}
+.strip em{display:block;margin-top:4px;font-style:normal;font-weight:600;color:var(--wine);line-height:1.4}
+.strip p{margin:8px 0 0;color:var(--soft);line-height:1.5}
+.proof{margin-top:10px;padding:8px 0;min-height:44px;border:0;background:none;color:var(--wine);font-family:inherit;font-size:1rem;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pop{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0 20px 20px;border:0;border-radius:16px;color:var(--ink);background:#fff;overflow:auto}
+.pop::backdrop{background:rgba(20,3,9,.72)}
+.ptop{position:sticky;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 0 12px;background:#fff;line-height:1.35}
+.pop button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.pop p{color:var(--soft);margin:0 0 12px}
+.pop img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.team{padding-top:0}
+.team .wrap{display:grid;grid-template-columns:1fr minmax(0,500px);gap:clamp(28px,5vw,64px);align-items:center}
+.team img{display:block;width:100%;height:auto;border-radius:16px}
+.team dl{margin-top:26px;border-top:1px solid var(--line)}
+.team dl>div{padding:18px 0;border-bottom:1px solid var(--line)}
+.team dt{font-weight:700;font-size:1.2rem;line-height:1.3}
+.team dd{margin:4px 0 0;color:var(--wine);font-weight:600}
+.order{margin-top:14px;color:var(--soft);font-size:.92rem}
+@media(max-width:760px){.team .wrap{grid-template-columns:1fr}}
+
+.lect{background:var(--tint)}
+.lect .wrap{display:grid;grid-template-columns:260px 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.photo{display:block;width:100%;height:auto;border-radius:14px}
+.lect ul{padding-left:20px;margin-top:18px;color:var(--soft)}
+.lect li+li{margin-top:7px}
+.role{margin-top:12px;font-weight:600}
+@media(max-width:700px){.lect .wrap{grid-template-columns:1fr}.photo{width:200px}}
+
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+.faq h2{margin-bottom:20px}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--wine)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:20px;color:var(--soft)}
+
+.ask{background:var(--ink);color:#fff}
+.ask .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.ask h2{color:var(--tint)}.ask .lead{color:#e6d3c8}
+.ask .lead a{color:var(--gold);white-space:nowrap}
+form{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}
+label.f,legend{font-weight:600;display:block;margin-bottom:8px;padding:0}
+input[type=text],input[type=tel],textarea{width:100%;border:1px solid #947a7f;border-radius:9px;padding:12px 14px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;min-width:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-top:8px;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--wine);flex:none}
+.opt:has(:checked){border-color:var(--wine);background:var(--tint)}
+.note{font-size:.92rem;color:var(--soft)}
+@media(max-width:800px){.ask .wrap{grid-template-columns:1fr}}
+
+footer{padding:28px 0;color:var(--soft);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.bar{display:none}
+@media(max-width:820px){
+  .bar{display:block;position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transition:transform .2s,visibility .2s;transform:translateY(100%);visibility:hidden}
+  .bar.show{transform:none;visibility:visible}
+  .bar .btn{width:100%;min-height:50px}
+  footer{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.9.900-1.100 2.200-.3 3.600 1.300 2.300 3 3.900 5.300 4.800 1.700.6 2.300.5 3.200.1.500-.3 1-.8 1.100-1.300.1-.4.100-.8 0-.8l-.5-.2Z"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Modular MBA</a>
+    <nav aria-label="Main">
+      <a href="#graduan"><span lang="en">Testimonials</span><span lang="ms">Testimoni</span></a>
+      <a href="#fees"><span lang="en">Fees</span><span lang="ms">Yuran</span></a>
+      <a href="#subjects"><span lang="en">Subjects</span><span lang="ms">Subjek</span></a>
+      <a href="#routes"><span lang="en">Entry routes</span><span lang="ms">Syarat kemasukan</span></a>
+      <a href="#team"><span lang="en">Mentors</span><span lang="ms">Pembimbing</span></a>
+      <a href="#lecturer"><span lang="en">Lecturer</span><span lang="ms">Pensyarah</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="ms">Soalan lazim</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      <button type="button" data-lang="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span lang="en">Finish your MBA in 12 months while working full-time</span><span lang="ms">Tamatkan MBA dalam 12 bulan sambil bekerja sepenuh masa</span></h1>
+      <p class="lead"><span lang="en">100% online. One module a month, RM1,250 per module, and you pay as you go.</span><span lang="ms">100% dalam talian. Satu modul sebulan, RM1,250 setiap modul, dan bayar ikut modul.</span></p>
+      <a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a>
+      <p class="next"><span lang="en">Next intake:</span><span lang="ms">Intake seterusnya:</span> <strong id="intake"><span lang="en">second Saturday of the month</span><span lang="ms">Sabtu kedua setiap bulan</span></strong></p>
+    </div>
+    <div class="planner">
+      <h2><span lang="en">Your 12 months, if you join the next intake</span><span lang="ms">12 bulan anda, jika menyertai intake seterusnya</span></h2>
+      <p><span lang="en">Tap a month to see your subject and progress.</span><span lang="ms">Tekan mana-mana bulan untuk lihat subjek dan kemajuan anda.</span></p>
+      <div class="months" id="months"></div>
+      <p class="subject" aria-live="polite"><span id="subjectMonth"></span><strong id="subject"></strong></p>
+      <div class="sum" aria-live="polite">
+        <div><span><span lang="en">Modules covered</span><span lang="ms">Modul diambil</span></span><strong id="done">3 / 12</strong></div>
+        <div><span><span lang="en">Module fees so far</span><span lang="ms">Yuran modul setakat itu</span></span><strong id="paid">RM3,750</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="award">
+  <div class="wrap">
+    <p class="mqa"><strong><span lang="en">MQA-accredited programme</span><span lang="ms">Program diiktiraf MQA</span></strong> <span lang="en">Malaysian Qualifications Agency</span><span lang="ms">Agensi Kelayakan Malaysia</span> <a href="https://www2.mqa.gov.my/Mqr/english/epapar.cfm?NoRujA=MQA/FA10022&amp;IdAkrKP=10472" target="_blank" rel="noopener"><span lang="en">MQA/FA10022: check the official register</span><span lang="ms">MQA/FA10022: semak daftar rasmi</span></a></p>
+  </div>
+</div>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="player">
+      <video id="video" src="5-sebab-mba.mp4?v=2" poster="5-sebab-cover.jpg?v=2" width="720" height="1280" preload="none" playsinline controls></video>
+      <button type="button" id="play" aria-label="Main video / Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+    </div>
+    <div>
+      <h2><span lang="en">5 reasons to do your MBA with me</span><span lang="ms">5 sebab sambung MBA dengan saya</span></h2>
+      <ol>
+        <li><span lang="en">One year of study</span><span lang="ms">Satu tahun pengajian</span></li>
+        <li><span lang="en">Flexible entry, including APEL</span><span lang="ms">Syarat masuk fleksibel, termasuk APEL</span></li>
+        <li><span lang="en">Recognised by MQA and JPA</span><span lang="ms">Diiktiraf MQA dan JPA</span></li>
+        <li><span lang="en">Fully online, with individual assignments</span><span lang="ms">Dalam talian sepenuhnya, assignment secara individual</span></li>
+        <li><span lang="en">Guidance until you graduate</span><span lang="ms">Dibimbing sampai lulus</span></li>
+      </ol>
+      <p class="lead" lang="en" data-one-lang>The video is in Malay (1 minute).</p>
+      <a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="grads" id="graduan">
+  <div class="wrap">
+    <h2 id="gh"><span lang="en">My students, now MBA graduates</span><span lang="ms">Pelajar saya, kini graduan MBA</span></h2>
+    <p class="lead"><span lang="en">Master of Business Administration (ODL), 18th Convocation of Universiti Geomatika Malaysia, 2026.</span><span lang="ms">Master of Business Administration (ODL), Majlis Konvokesyen Universiti Geomatika Malaysia ke-18, 2026.</span></p>
+  </div>
+  <ul class="strip" tabindex="0" aria-labelledby="gh">
+    <li><img src="graduan/peter.jpg" width="640" height="800" loading="lazy" alt=""><b>Peter Boon</b><em><span lang="en">Best Student Award, MBA (ODL)</span><span lang="ms">Penerima Best Student Award, MBA (ODL)</span></em><blockquote><span lang="en">&ldquo;Thank you to Dr. Faizal, Dr. Syed and the other lecturers, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan and Dr. Munirah, for the guidance that led to my best student award for MBA ODL.&rdquo;</span><span lang="ms">&ldquo;Terima kasih pada Dr. Faizal dan Dr. Syed dan pensyarah lain, Dr. Abu Sofian, Dr. Rosman, Dr. Afzan, Dr. Munirah, atas bimbingan sehingga saya mendapat anugerah pelajar terbaik MBA ODL.&rdquo;</span></blockquote><p><span lang="en">From Kuching, Sarawak. Missed the convocation because flights for the whole family were expensive at that time.</span><span lang="ms">Dari Kuching, Sarawak. Beliau tidak dapat hadir ke majlis konvokesyen kerana tiket penerbangan untuk seisi keluarga mahal ketika itu.</span></p><button class="proof" type="button" data-pop="popPeter"><span lang="en">See the award list</span><span lang="ms">Lihat senarai anugerah</span></button></li>
+    <li><img src="graduan/zairil.jpg" width="640" height="800" loading="lazy" alt=""><b>Zairil Hizwan bin Rasemi</b><blockquote><span lang="en">&ldquo;Dr. Faizal helped me from APEL T7 all the way to my MBA, and I graduated on time!&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal bantu saya dari APEL T7 sampai ke MBA dan graduate on time!&rdquo;</span></blockquote></li>
+    <li><img src="graduan/prakash.jpg" width="640" height="800" loading="lazy" alt=""><b>Prakash a/l Vengedesweren</b><blockquote><span lang="en">&ldquo;Before this, my diploma was not recognised by MQA and my APEL T7 application was not accepted. But Dr. Faizal guided me to appeal to MQA and take the APEL exam. Now I have graduated with my master&rsquo;s!&rdquo;</span><span lang="ms">&ldquo;Sebelum ini, diploma saya tidak diiktiraf MQA dan permohonan APEL T7 saya tidak diterima. Namun begitu, Dr. Faizal guide saya untuk buat rayuan di MQA, dan ambil exam APEL. Sekarang, saya sudah grad master!&rdquo;</span></blockquote><button class="proof" type="button" data-pop="popPrakash"><span lang="en">See the MQA appeal result</span><span lang="ms">Lihat keputusan rayuan MQA</span></button></li>
+    <li><img src="graduan/shamira.jpg" width="640" height="800" loading="lazy" alt=""><b>Shamira binti Mustaffa</b><blockquote><span lang="en">&ldquo;A sensible class schedule that was never a burden helped me graduate. Thank you Dr. Syed and team for the support.&rdquo;</span><span lang="ms">&ldquo;Jadual kelas yang masuk akal dan tidak membebankan, buat saya berjaya grad. Terima kasih Dr. Syed dan team untuk support.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/rajdeep.jpg" width="640" height="800" loading="lazy" alt=""><b>Rajdeep Singh a/l Ranjit Singh</b><blockquote><span lang="en">&ldquo;I will definitely continue to a PhD under Dr. Faizal after this.&rdquo;</span><span lang="ms">&ldquo;Saya pasti sambung PhD di bawah pengurusan Dr. Faizal selepas ini.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/pragalathan.jpg" width="640" height="800" loading="lazy" alt=""><b>Pragalathan a/l Jayaraman</b><blockquote><span lang="en">&ldquo;I met Dr. Faizal in Seremban for an appointment before joining the MBA. Even though I live in another state, the online program saved me a lot of time to focus on studying.&rdquo;</span><span lang="ms">&ldquo;Saya berjumpa Dr. Faizal di Seremban untuk temujanji sebelum join MBA. Walaupun saya di luar negeri, program online banyak bantu jimat masa saya untuk fokus belajar.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/dahlia.jpg" width="640" height="800" loading="lazy" alt=""><b>Dahlia binti Kassim</b><blockquote><span lang="en">&ldquo;A genuine, recognised program that is also flexible, especially for working people like me.&rdquo;</span><span lang="ms">&ldquo;Program yang sahih dan diiktiraf, serta fleksibel, nak-nak lagi untuk orang bekerjaya seperti saya.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/farid.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohamad Farid bin Mat Saat</b><blockquote><span lang="en">&ldquo;I only learned that I could use my experience to do a master&rsquo;s after I met Dr. Faizal. Thank you.&rdquo;</span><span lang="ms">&ldquo;Saya hanya tahu pengalaman saya boleh guna untuk sambung master selepas jumpa Dr. Faizal. Terima kasih.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/mazli.jpg" width="640" height="800" loading="lazy" alt=""><b>Mazli bin Hamzah</b><blockquote><span lang="en">&ldquo;Dr. Syed guided me a lot until I passed, from the DKM program to APEL and the MBA.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed banyak guide saya sehingga lulus. Dari program DKM, APEL dan juga MBA.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/asdi.jpg" width="640" height="800" loading="lazy" alt=""><b>Wan Mohd Asdi bin Wan Mansor</b><blockquote><span lang="en">&ldquo;Dr. Faizal often reminded me about the due dates for assignments and the Final Year Paper Project. Without the reminders, I would not have graduated.&rdquo;</span><span lang="ms">&ldquo;Dr. Faizal kerap remind saya pasal due date hantar assignment dan Final Year Paper Project. Kalau tak remind, tak grad la saya.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/fauzi.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohammad Fauzi bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed really helped me a lot as my MBA supervisor.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed memang banyak membantu sebagai supervisor MBA saya.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/saiful.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Saiful bin Abdul Wahab</b><blockquote><span lang="en">&ldquo;Dr. Syed Helmy is someone who truly looks after his students&rsquo; welfare. Thank you, Dr.&rdquo;</span><span lang="ms">&ldquo;Dr. Syed Helmy adalah seorang yang sangat menjaga kebajikan pelajar. Terima kasih Dr.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/faizal.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Faizal bin Maliki</b><blockquote><span lang="en">&ldquo;I was introduced to Dr. Faizal through his university friend. Alhamdulillah, despite a heavy workload, I could still follow the class recordings and finish my MBA.&rdquo;</span><span lang="ms">&ldquo;Saya dikenalkan kepada Dr. Faizal melalui rakan universitinya. Alhamdulillah, walaupun kekangan tugas yang berlambak, saya masih dapat ikuti rakaman kelas dan tamatkan MBA.&rdquo;</span></blockquote></li>
+    <li><img src="graduan/bashirul.jpg" width="640" height="800" loading="lazy" alt=""><b>Mohd Bashirul bin Md Sidek @ Ahmad Sidiki</b><blockquote><span lang="en">&ldquo;As class leader of this MBA batch, I am very proud to see my fellow students and myself graduate with our MBA.&rdquo;</span><span lang="ms">&ldquo;Saya selaku ketua kelas batch MBA ini, sangat bangga melihat rakan-rakan seperjuangan dan saya sendiri grad MBA.&rdquo;</span></blockquote></li>
+  </ul>
+  <dialog class="pop" id="popPeter" aria-labelledby="popPeterT">
+    <div class="ptop"><b id="popPeterT"><span lang="en">Best Student Awards, Iqra&rsquo; Business School</span><span lang="ms">Best Student Awards, Iqra&rsquo; Business School</span></b>
+    <button type="button"><span lang="en">Close</span><span lang="ms">Tutup</span></button></div>
+    <p><span lang="en">Other recipients&rsquo; names are blurred for their privacy.</span><span lang="ms">Nama penerima lain dikaburkan untuk privasi mereka.</span></p>
+    <img src="graduan/peter-award.jpg" width="890" height="860" loading="lazy" alt="Best Student Awards, Master of Business Administration - ODL: Peter Boon">
+  </dialog>
+  <dialog class="pop" id="popPrakash" aria-labelledby="popPrakashT">
+    <div class="ptop"><b id="popPrakashT"><span lang="en">Prakash&rsquo;s appeal result, MQA APEL screening meeting, 1 October 2024</span><span lang="ms">Keputusan rayuan Prakash, Mesyuarat Saringan APEL MQA, 1 Oktober 2024</span></b>
+    <button type="button"><span lang="en">Close</span><span lang="ms">Tutup</span></button></div>
+    <p><span lang="en">Each appeal is decided by MQA on its own merits.</span><span lang="ms">Setiap rayuan diputuskan oleh MQA mengikut kes masing-masing.</span></p>
+    <img src="graduan/prakash-mqa.png" width="896" height="1069" loading="lazy" alt="E-mel keputusan: permohonan rayuan Prakash a/l Vengedesweren diterima untuk proses penilaian APEL peringkat Ijazah Sarjana (Tahap 7).">
+  </dialog>
+</section>
+
+<section class="fees" id="fees">
+  <div class="wrap">
+    <div>
+      <h2><span lang="en">Pay for one module at a time</span><span lang="ms">Bayar satu modul pada satu masa</span></h2>
+      <p class="price">RM1,250</p>
+      <p class="lead"><span lang="en">per module, plus a one-time RM1,000 registration fee. The full 12-module programme comes to RM16,000.</span><span lang="ms">setiap modul, serta yuran pendaftaran sekali bayar RM1,000. Jumlah keseluruhan untuk 12 modul ialah RM16,000.</span></p>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="en">EPF withdrawal available</span><span lang="ms">Pengeluaran KWSP tersedia</span></dt><dd><span lang="en">Available for every entry route, subject to EPF (KWSP) approval.</span><span lang="ms">Tersedia untuk semua laluan kemasukan, tertakluk kepada kelulusan KWSP.</span></dd></div>
+      <div><dt><span lang="en">Flexible payment plans</span><span lang="ms">Pelan bayaran fleksibel</span></dt><dd><span lang="en">Ask us which plan suits your budget.</span><span lang="ms">Tanya kami pelan yang sesuai dengan bajet anda.</span></dd></div>
+      <div><dt><span lang="en">A new intake every month</span><span lang="ms">Intake baharu setiap bulan</span></dt><dd><span lang="en">Intake is on the second Saturday, so you never wait long to start.</span><span lang="ms">Intake dibuka pada Sabtu kedua, jadi anda tidak perlu menunggu lama untuk bermula.</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="subjects" id="subjects">
+  <div class="wrap">
+    <h2><span lang="en">What you'll study</span><span lang="ms">Subjek yang ditawarkan</span></h2>
+    <p class="lead"><span lang="en">Each month has its own subject. Join at any intake and work through all 12.</span><span lang="ms">Setiap bulan ada subjeknya sendiri. Sertai mana-mana intake dan lengkapkan kesemua 12 subjek.</span></p>
+    <ul class="slist">
+      <li><span class="mo">January</span><span class="su">Managerial Accounting</span></li>
+      <li><span class="mo">February</span><span class="su">Financial Management</span></li>
+      <li><span class="mo">March</span><span class="su">Business Ethics &amp; Law</span></li>
+      <li><span class="mo">April</span><span class="su">Research Methodology &amp; Data Analysis</span></li>
+      <li><span class="mo">May</span><span class="su">Organizational Management</span></li>
+      <li><span class="mo">June</span><span class="su">Managerial Economics</span></li>
+      <li><span class="mo">July</span><span class="su">Management Information System</span></li>
+      <li><span class="mo">August</span><span class="su">Managing Global Business</span></li>
+      <li><span class="mo">September</span><span class="su">Managing Organizational Development &amp; Change</span></li>
+      <li><span class="mo">October</span><span class="su">Marketing Management</span></li>
+      <li><span class="mo">November</span><span class="su">Strategic Management</span></li>
+      <li><span class="mo">December</span><span class="su">Human Resource Management</span></li>
+    </ul>
+    <p class="project"><strong>Final Year Paper Project:</strong> <span lang="en">to be completed before you finish the MBA programme.</span><span lang="ms">disiapkan sebelum tamat program MBA.</span></p>
+  </div>
+</section>
+
+<section class="routes" id="routes">
+  <div class="wrap">
+    <h2><span lang="en">Which entry route fits you?</span><span lang="ms">Laluan mana yang sesuai untuk anda?</span></h2>
+    <p class="lead"><span lang="en">You don't always need a degree to begin.</span><span lang="ms">Anda tidak semestinya memerlukan ijazah untuk bermula.</span></p>
+    <div>
+      <div class="route">
+        <h3><span lang="en">I have a degree</span><span lang="ms">Saya ada ijazah sarjana muda</span></h3>
+        <p><strong><span lang="en">Direct entry.</span><span lang="ms">Kemasukan terus.</span></strong> <span lang="en">Any field of study is accepted.</span><span lang="ms">Semua bidang pengajian diterima.</span></p>
+        <a class="pick" href="#ask" data-route="degree"><span lang="en">This is me</span><span lang="ms">Ini saya</span></a>
+      </div>
+      <div class="route">
+        <h3><span lang="en">I have STPM, diploma, Diploma Kemahiran Malaysia (DKM), matriculation or equivalent</span><span lang="ms">Saya ada STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf</span></h3>
+        <p><strong><span lang="en">APEL entry.</span><span lang="ms">Kemasukan APEL.</span></strong> <span lang="en">For those aged 30 and above with 5 years of work experience.</span><span lang="ms">Untuk mereka yang berumur 30 tahun ke atas dengan 5 tahun pengalaman kerja.</span></p>
+        <a class="pick" href="#ask" data-route="apel"><span lang="en">This is me</span><span lang="ms">Ini saya</span></a>
+      </div>
+      <div class="route">
+        <h3><span lang="en">I have SPM, or no SPM</span><span lang="ms">Saya ada SPM, atau tiada SPM</span></h3>
+        <p><strong><span lang="en">No direct entry.</span><span lang="ms">Tiada kemasukan terus.</span></strong> <span lang="en">You can't join the MBA straight away, but message us and we'll explain what you'd need first.</span><span lang="ms">Anda belum boleh terus menyertai MBA, tetapi hubungi kami dan kami akan terangkan apa yang diperlukan dahulu.</span></p>
+        <a class="pick" href="#ask"><span lang="en">Ask about my options</span><span lang="ms">Tanya pilihan saya</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2><span lang="en">How to start</span><span lang="ms">Cara untuk bermula</span></h2>
+    <ol class="steps">
+      <li><h3><span lang="en">Message us</span><span lang="ms">Hubungi kami</span></h3><p><span lang="en">Tell us your qualification on WhatsApp.</span><span lang="ms">Beritahu kelayakan anda melalui WhatsApp.</span></p></li>
+      <li><h3><span lang="en">Confirm your route</span><span lang="ms">Sahkan laluan anda</span></h3><p><span lang="en">We'll tell you which entry route applies and what you need to prepare.</span><span lang="ms">Kami akan maklumkan laluan kemasukan yang sesuai dan apa yang perlu disediakan.</span></p></li>
+      <li><h3><span lang="en">Begin your first module</span><span lang="ms">Mulakan modul pertama</span></h3><p><span lang="en">Join on the second Saturday of the month and focus on one module at a time.</span><span lang="ms">Mula pada Sabtu kedua bulan tersebut dan fokus pada satu modul pada satu masa.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div>
+      <h2><span lang="en">The people guiding you</span><span lang="ms">Kami yang membimbing anda</span></h2>
+      <dl>
+        <div><dt>Dr. Faizal Jusri, PhD</dt><dd>Learning Centre Manager</dd></div>
+        <div><dt>Dr. Syed Helmy bin Syed Abu Bakar, PhD</dt><dd>Program Director</dd></div>
+      </dl>
+      <p class="order"><span lang="en">Left to right in the photo.</span><span lang="ms">Dari kiri ke kanan dalam gambar.</span></p>
+    </div>
+    <img src="team.jpg?v=2" width="1200" height="1500" loading="lazy" alt="Dr. Faizal Jusri, Dr. Syed Helmy bin Syed Abu Bakar">
+  </div>
+</section>
+
+<section class="lect" id="lecturer">
+  <div class="wrap">
+    <img class="photo" src="dr-syed-helmy.jpg" width="640" height="800" loading="lazy" alt="Dr. Syed Helmy bin Syed Abu Bakar">
+    <div>
+      <h2>Dr. Syed Helmy bin Syed Abu Bakar, PhD</h2>
+      <p class="role"><span lang="en">Your lecturer, with 28 years in education leadership</span><span lang="ms">Pensyarah anda, dengan 28 tahun pengalaman dalam kepimpinan pendidikan</span></p>
+      <ul>
+        <li><span lang="en">Rose from lecturer to Vice Chancellor</span><span lang="ms">Dari pensyarah hingga Naib Canselor</span></li>
+        <li><span lang="en">Advisory board member for Education Malaysia Global Services (EMGS)</span><span lang="ms">Ahli Lembaga Penasihat untuk Education Malaysia Global Services (EMGS)</span></li>
+        <li><span lang="en">Expert in recruitment, academic excellence and institutional branding</span><span lang="ms">Pakar dalam pengambilan pelajar, kecemerlangan akademik dan penjenamaan institusi</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2><span lang="en">Frequently asked questions</span><span lang="ms">Soalan lazim</span></h2>
+    <details><summary><span lang="en">Can I work while studying?</span><span lang="ms">Bolehkah saya bekerja sambil belajar?</span></summary><p><span lang="en">Yes. The schedule is designed for working professionals, and many of our students work full-time throughout.</span><span lang="ms">Boleh. Jadual direka untuk profesional yang bekerja, dan ramai pelajar kami bekerja sepenuh masa sepanjang pengajian.</span></p></details>
+    <details><summary><span lang="en">Is it really 100% online?</span><span lang="ms">Adakah ia benar-benar 100% dalam talian?</span></summary><p><span lang="en">Yes. You can study from anywhere.</span><span lang="ms">Ya. Anda boleh belajar dari mana-mana sahaja.</span></p></details>
+    <details><summary><span lang="en">How much does it cost in total?</span><span lang="ms">Berapakah jumlah kosnya?</span></summary><p><span lang="en">RM16,000 in total: a one-time RM1,000 registration fee, plus RM1,250 for each of the 12 modules (RM15,000). Payment plans and EPF withdrawal are available.</span><span lang="ms">RM16,000 secara keseluruhan: yuran pendaftaran sekali bayar RM1,000, serta RM1,250 bagi setiap satu daripada 12 modul (RM15,000). Pelan bayaran dan pengeluaran KWSP tersedia.</span></p></details>
+    <details><summary><span lang="en">How long does it take?</span><span lang="ms">Berapa lama tempohnya?</span></summary><p><span lang="en">Typically one year, taking one module a month.</span><span lang="ms">Biasanya satu tahun, dengan satu modul setiap bulan.</span></p></details>
+    <details><summary><span lang="en">What if I don't have a degree?</span><span lang="ms">Bagaimana jika saya tiada ijazah?</span></summary><p><span lang="en">You may qualify through APEL if you are 30 or above with 5 years of work experience and STPM, diploma, Diploma Kemahiran Malaysia (DKM), matriculation or equivalent. With SPM or no SPM, you can't enter directly, but we can explain what you'd need first. Send us your details on WhatsApp and we'll advise you.</span><span lang="ms">Anda mungkin layak melalui APEL jika berumur 30 tahun ke atas dengan 5 tahun pengalaman kerja dan memiliki STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf. Dengan SPM atau tanpa SPM, anda tidak boleh masuk secara terus, tetapi kami boleh terangkan apa yang diperlukan dahulu. Hantar maklumat anda melalui WhatsApp dan kami akan bantu.</span></p></details>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div>
+      <h2><span lang="en">Check if you qualify</span><span lang="ms">Semak kelayakan anda</span></h2>
+      <p class="lead"><span lang="en">Fill this in and WhatsApp opens with your message ready to send.</span><span lang="ms">Isi borang ini dan WhatsApp akan dibuka dengan mesej anda sedia untuk dihantar.</span></p>
+      <p class="lead"><span lang="en">Prefer to call?</span><span lang="ms">Lebih suka menelefon?</span> <a href="tel:+60108900437">+60 10-890 0437</a></p>
+    </div>
+    <form id="form" name="mba-enquiry" method="POST" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="mba-enquiry">
+      <input type="hidden" name="language" id="language">
+      <p hidden><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div>
+        <label class="f" for="name"><span lang="en">Your name</span><span lang="ms">Nama anda</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+      </div>
+      <div>
+        <label class="f" for="phone"><span lang="en">Phone number</span><span lang="ms">Nombor telefon</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="[+0-9 \-]{9,20}" required>
+      </div>
+      <fieldset>
+        <legend><span lang="en">Your qualification</span><span lang="ms">Kelayakan anda</span></legend>
+        <label class="opt"><input type="radio" name="route" value="degree" required><span><span lang="en">Bachelor's degree</span><span lang="ms">Ijazah sarjana muda</span></span></label>
+        <label class="opt"><input type="radio" name="route" value="apel"><span><span lang="en">STPM, diploma, Diploma Kemahiran Malaysia (DKM), matriculation or equivalent</span><span lang="ms">STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf</span></span></label>
+        <label class="opt"><input type="radio" name="route" value="spm"><span>SPM</span></label>
+        <label class="opt"><input type="radio" name="route" value="no-spm"><span><span lang="en">No SPM</span><span lang="ms">Tiada SPM</span></span></label>
+      </fieldset>
+      <div>
+        <label class="f" for="q"><span lang="en">Your question (optional)</span><span lang="ms">Soalan anda (pilihan)</span></label>
+        <textarea id="q" name="question" maxlength="500"></textarea>
+      </div>
+      <button class="btn" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Continue on WhatsApp</span><span lang="ms">Teruskan di WhatsApp</span></button>
+      <p class="note"><span lang="en">When you continue, we keep a copy of these details so we can follow up on your enquiry.</span><span lang="ms">Apabila anda teruskan, kami menyimpan salinan maklumat ini untuk membuat susulan tentang pertanyaan anda.</span></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year">2026</span> Modular MBA</span><a href="https://wa.me/60108900437">WhatsApp +60 10-890 0437</a></div></footer>
+<div class="bar" id="bar"><a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a></div>
+
+<script>
+const WHATSAPP = '60108900437', FEE = 1250;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement;
+let picked = 3;
+
+// Next intake = the next second Saturday after today
+function nextIntake(now = new Date()) {
+  for (let m = 0; ; m++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + m, 1);
+    d.setDate(8 + (6 - d.getDay() + 7) % 7);
+    if (d > now) return d;
+  }
+}
+const start = nextIntake();
+const locale = () => root.lang === 'ms' ? 'ms-MY' : 'en-GB';
+
+function render() {
+  $('#intake').textContent = start.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $$('#months button').forEach((b, i) => {
+    const d = new Date(start.getFullYear(), start.getMonth() + i, 1);
+    b.firstChild.textContent = d.toLocaleDateString(locale(), { month: 'short' });
+    b.lastChild.textContent = (root.lang === 'ms' ? 'Modul ' : 'Module ') + (i + 1);
+    b.className = i < picked ? 'on' : '';
+    b.setAttribute('aria-pressed', i + 1 === picked);
+  });
+  // Subjects follow the calendar month, so the order depends on the intake month
+  const month = new Date(start.getFullYear(), start.getMonth() + picked - 1, 1);
+  $('#subjectMonth').textContent = month.toLocaleDateString(locale(), { month: 'long', year: 'numeric' });
+  $('#subject').textContent = $$('.su')[month.getMonth()].textContent;
+  $$('.mo').forEach((el, i) => el.textContent = new Date(2027, i, 1).toLocaleDateString(locale(), { month: 'long' }));
+  $('#done').textContent = picked + ' / 12';
+  $('#paid').textContent = 'RM' + (picked * FEE).toLocaleString('en-US');
+}
+for (let i = 1; i <= 12; i++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.append(document.createElement('span'), document.createElement('small'));
+  b.onclick = () => { picked = i; render(); };
+  $('#months').append(b);
+}
+
+function setLang(l) {
+  root.lang = l;
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.title = l === 'ms' ? 'Modular MBA: 100% dalam talian, 12 bulan, bayar per modul' : 'Modular MBA: 100% online, 12 months, pay per module';
+  try { localStorage.setItem('lang', l); } catch {}
+  render();
+}
+$$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let saved; try { saved = localStorage.getItem('lang'); } catch {}
+const asked = new URLSearchParams(location.search).get('lang');   // BM by default; ?lang=en opens in English
+setLang((asked || saved) === 'en' ? 'en' : 'ms');
+
+$$('[data-route]').forEach(a => a.addEventListener('click', () => {
+  $(`input[name=route][value=${a.dataset.route}]`).checked = true;
+}));
+
+const text = {
+  en: { hi: n => `Hi, I'm ${n}. I'd like to check if I qualify for the Modular MBA.`, r: 'My qualification', q: 'My question',
+        degree: "Bachelor's degree", apel: 'STPM, diploma, Diploma Kemahiran Malaysia (DKM), matriculation or equivalent', spm: 'SPM', 'no-spm': 'No SPM' },
+  ms: { hi: n => `Hai, saya ${n}. Saya ingin menyemak kelayakan untuk Modular MBA.`, r: 'Kelayakan saya', q: 'Soalan saya',
+        degree: 'Ijazah sarjana muda', apel: 'STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf', spm: 'SPM', 'no-spm': 'Tiada SPM' }
+};
+$('#name').addEventListener('input', e => e.target.setCustomValidity(''));
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = text[root.lang], name = $('#name').value.trim(), q = $('#q').value.trim();
+  if (!name) {
+    $('#name').setCustomValidity(root.lang === 'ms' ? 'Sila isi nama anda.' : 'Please enter your name.');
+    return $('#name').reportValidity();
+  }
+  const lines = [t.hi(name), `${t.r}: ${t[$('input[name=route]:checked').value]}`];
+  if (q) lines.push(`${t.q}: ${q}`);
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+  // Backup copy: saved in Netlify > Forms even if the visitor never presses send in WhatsApp
+  $('#language').value = root.lang;
+  fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(e.target)).toString() }).catch(() => {});
+  if (!window.open(url, '_blank')) location.href = url;   // popup blocked: open in this tab
+});
+
+// Video: nothing downloads until it is tapped
+document.querySelectorAll('[data-pop]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.pop).showModal()));
+document.querySelectorAll('.pop').forEach(d => {
+  d.querySelector('button').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});
+
+const vid = $('#video'), play = $('#play');
+vid.controls = false;
+play.onclick = () => { play.hidden = true; vid.controls = true; vid.play(); vid.focus(); };
+vid.onended = () => { vid.controls = false; play.hidden = false; vid.load(); };
+
+// Mobile button: shown after the hero, hidden once the form is on screen
+const seen = { hero: true, ask: false };
+new IntersectionObserver(es => {
+  es.forEach(x => seen[x.target.id === 'ask' ? 'ask' : 'hero'] = x.isIntersecting);
+  $('#bar').classList.toggle('show', !seen.hero && !seen.ask && $('#ask').getBoundingClientRect().top > 0);
+}).observe($('.hero .btn'));
+const io = new IntersectionObserver(es => {
+  seen.ask = es[0].isIntersecting;
+  $('#bar').classList.toggle('show', !seen.hero && !seen.ask && $('#ask').getBoundingClientRect().top > 0);
+});
+io.observe($('#ask'));
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
