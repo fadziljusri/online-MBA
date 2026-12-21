@@ -713,6 +713,20 @@ for (let i = 1; i <= 12; i++) {
 // Each language has its own page (/ and /en/); <html lang> says which one this is
 render();
 
+// Language switch keeps your place: remember the section on screen and how far into it,
+// then restore it on the other language's page (BM text is longer, so pixels alone would drift)
+const blocks = () => [...document.querySelectorAll('main > *')];
+$$('[data-switch]').forEach(a => a.addEventListener('click', () => {
+  const y = scrollY + 70, list = blocks(), i = Math.max(0, list.findIndex(b => b.offsetTop + b.offsetHeight > y));
+  try { sessionStorage.setItem('pos', JSON.stringify([i, (y - list[i].offsetTop) / list[i].offsetHeight])); } catch {}
+}));
+try {
+  const pos = JSON.parse(sessionStorage.getItem('pos'));
+  sessionStorage.removeItem('pos');
+  const b = pos && blocks()[pos[0]];
+  if (b) scrollTo({ top: b.offsetTop + pos[1] * b.offsetHeight - 70, behavior: 'instant' });
+} catch {}
+
 // Phone menu: opens under the header, closes on a link tap or Escape
 const menuBtn = $('.menu-btn'), setMenu = open => { $('header').classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
 menuBtn.onclick = () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
