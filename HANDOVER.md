@@ -21,10 +21,10 @@ You ask Claude  →  Claude makes the change  →  You get a PREVIEW link  →  
    - Save as *Active*.
    Nothing can then reach the live site without going through a preview first.
 3. **Claude GitHub app**: install it on the repo at https://github.com/apps/claude/installations/new and select only `online-MBA`.
-4. **Netlify**: on https://app.netlify.com → team → *Members* → **Invite**, using his email. This lets him see enquiries and deploys. Then check under the `mbaservices` site:
+4. **Netlify** (he does **not** need a Netlify account; previews are reported to GitHub and Claude reads them there). Under the `mbaservices` site, check:
    - *Site configuration → Build & deploy → Branches and deploy contexts*: **Deploy Previews: Any pull request** is on.
    - *Forms*: form detection is **enabled**. Enquiries from the "Check if you qualify" form appear here under `mba-enquiry`.
-   - Optional: *Forms → Form notifications* → add an email notification so each enquiry is also emailed to him.
+   - *Forms → Form notifications* → **add an email notification to his email address**, so every enquiry (name, phone, qualification, question, source) lands in his inbox. This is how he sees enquiries.
 5. **Google Search Console** (so Google finds the site, and so he can see what people search):
    - Go to https://search.google.com/search-console → **Add property** → **URL prefix** → `https://mbaservices.netlify.app/`.
    - Choose verification method **HTML tag**, copy the `<meta name="google-site-verification" …>` line, and ask Claude (or do it yourself) to add it to the `<head>` of `site/index.html` with the normal preview → deploy flow. Then click **Verify**.
@@ -78,10 +78,10 @@ Nothing goes live until you say so.
 
 ### Undoing a change
 - Say **"undo the last change"** (or "batal perubahan terakhir"). You'll get a preview of the site without that change. Say "deploy" to make it live.
-- **Emergency** (site looks broken right now): open https://app.netlify.com → *mbaservices* → **Deploys** → click the last deploy that was fine → **Publish deploy**. The old version is back instantly.
+- **Emergency** (site looks broken right now): say "undo the last change" to Claude, or call Fadzil, who can roll back instantly in Netlify (*Deploys* → last good deploy → **Publish deploy**).
 
 ### Where are the enquiries?
-https://app.netlify.com → *mbaservices* → **Forms** → *mba-enquiry*. Each person who filled in the form is listed there, even if they never pressed send in WhatsApp.
+In your **email**: every enquiry from the "Semak kelayakan anda" form is emailed to you (name, phone, qualification, question and where they came from), even if the person never pressed send in WhatsApp.
 
 ### Getting a review and new ideas
 Ask Claude **"review my website"** or **"macam mana nak buat website ni lagi menarik?"**. It gives you:
@@ -95,11 +95,11 @@ Nothing changes until you pick. Then it shows you a plan, and the usual preview 
 ### "How is my website doing?"
 Ask Claude exactly that. It will ask you for:
 1. a screenshot from **Google Search Console → Performance** (last 3 months, with the *Queries* list), and
-2. the number of enquiries in **Netlify → Forms**.
+2. roughly how many enquiry emails you got this month.
 It then explains them in plain words and suggests 1–3 next steps.
 
 ### Knowing where enquiries come from
-When you share the website in a Facebook post, ad, WhatsApp group or LinkedIn, ask Claude for a **tracked link**, e.g. `https://mbaservices.netlify.app/?src=facebook-jan`. Each enquiry from that link shows `facebook-jan` in the *source* column in Netlify Forms. This works for every visitor, including those who say no to Meta Pixel.
+When you share the website in a Facebook post, ad, WhatsApp group or LinkedIn, ask Claude for a **tracked link**, e.g. `https://mbaservices.netlify.app/?src=facebook-jan`. Each enquiry email from that link shows `facebook-jan` as the *source*. This works for every visitor, including those who say no to Meta Pixel.
 
 ## Tips
 - One topic per session keeps things tidy, for example "change fees" in one session and "add graduate" in another.
