@@ -1,0 +1,38 @@
+# Deletes a pull request's Netlify Deploy Previews once it is merged or closed,
+# so old preview links (deploy-preview-N--mbaservices.netlify.app) stop working.
+# Needs two repo secrets: NETLIFY_AUTH_TOKEN (Netlify > User settings > Applications >
+# Personal access tokens) and NETLIFY_SITE_ID (Netlify > Site configuration > Site ID).
+# Without them it skips quietly. Only "deploy-preview" deploys of that PR are touched,
+# never the live site.
+name: Clean up Netlify previews
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number whose previews to delete (for old PRs)
+        required: true
+
+permissions: {}
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete this PR's preview deploys
+        env:
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE: ${{ secrets.NETLIFY_SITE_ID }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$SITE" ]; then echo "Netlify secrets not set; skipping."; exit 0; fi
+          case "$PR" in ''|*[!0-9]*) echo "Not a PR number: $PR"; exit 1;; esac
+          # shortcut: looks at the newest 100 deploys only; enough for this site's volume, paginate if previews pile up
+          ids=$(curl -fsS -H "Authorization: Bearer $TOKEN" "https://api.netlify.com/api/v1/sites/$SITE/deploys?per_page=100" \
+            | jq -r --argjson pr "$PR" '.[] | select(.context == "deploy-preview" and .review_id == $pr) | .id')
+          for id in $ids; do
+            curl -fsS -o /dev/null -X DELETE -H "Authorization: Bearer $TOKEN" "https://api.netlify.com/api/v1/deploys/$id" && echo "Deleted deploy $id"
+          done
+          echo "PR #$PR: $(echo $ids | wc -w) preview deploy(s) removed."
