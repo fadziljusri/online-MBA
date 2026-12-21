@@ -99,7 +99,7 @@ Ask Claude exactly that. It will ask you for:
 It then explains them in plain words and suggests 1–3 next steps.
 
 ### Knowing where enquiries come from
-When you share the website in a Facebook post, ad, WhatsApp group or LinkedIn, ask Claude for a **tracked link**, e.g. `https://mbaservices.netlify.app/?src=facebook-jan`. Each enquiry from that link shows `facebook-jan` in the *source* column in Netlify Forms. No cookies or tracking scripts involved.
+When you share the website in a Facebook post, ad, WhatsApp group or LinkedIn, ask Claude for a **tracked link**, e.g. `https://mbaservices.netlify.app/?src=facebook-jan`. Each enquiry from that link shows `facebook-jan` in the *source* column in Netlify Forms. This works for every visitor, including those who say no to Meta Pixel.
 
 ## Tips
 - One topic per session keeps things tidy, for example "change fees" in one session and "add graduate" in another.
