@@ -341,9 +341,6 @@ fieldset{border:0;padding:0;min-width:0}
 .note{font-size:.92rem;color:var(--soft)}
 @media(max-width:800px){.ask .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "form" "next";grid-template-rows:auto;row-gap:24px}}
 
-.pxbtn{padding:0;border:0;background:none;font:inherit;color:var(--wine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.px-off,html[data-px=off] .px-on{display:none}
-html[data-px=off] .px-off{display:inline}
 footer{padding:28px 0;color:var(--soft);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .bar{display:none}
@@ -644,7 +641,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <textarea id="q" name="question" maxlength="500"></textarea>
       </div>
       <button class="btn" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Continue on WhatsApp</span><span lang="ms">Teruskan di WhatsApp</span></button>
-      <p class="note"><span lang="en">When you continue, we keep a copy of these details so we can follow up on your enquiry.</span><span lang="ms">Apabila anda teruskan, kami menyimpan salinan maklumat ini untuk membuat susulan tentang pertanyaan anda.</span> <span lang="en">We also use Meta Pixel to measure how well our ads work.</span><span lang="ms">Kami juga guna Meta Pixel untuk ukur keberkesanan iklan kami.</span> <button class="pxbtn" type="button" data-pixel-toggle><span class="px-on"><span lang="en">Turn off Meta Pixel</span><span lang="ms">Tutup Meta Pixel</span></span><span class="px-off"><span lang="en">Meta Pixel is off. Turn it back on</span><span lang="ms">Meta Pixel ditutup. Hidupkan semula</span></span></button></p>
+      <p class="note"><span lang="en">When you continue, we keep a copy of these details so we can follow up on your enquiry.</span><span lang="ms">Apabila anda teruskan, kami menyimpan salinan maklumat ini untuk membuat susulan tentang pertanyaan anda.</span> <span lang="en">We also use Meta Pixel to measure how well our ads work.</span><span lang="ms">Kami juga guna Meta Pixel untuk ukur keberkesanan iklan kami.</span></p>
     </form>
     <div class="ask-next">
       <h3 class="next-h"><span lang="en">How to start</span><span lang="ms">Cara untuk bermula</span></h3>
@@ -788,8 +785,8 @@ $('#form').addEventListener('submit', e => {
   if (!window.open(url, '_blank')) location.href = url;   // popup blocked: open in this tab
 });
 
-// Meta Pixel: on by default, with a notice under the enquiry form (PDPA notice and choice).
-// "Turn off" is kept in this browser and stops the pixel; "turn back on" restarts it.
+// Meta Pixel: on by default, with a notice under the enquiry form.
+// Visitors who said no to the old consent pop-up stay off.
 // Events: PageView (every page), Lead (enquiry form sent), Contact (phone or WhatsApp link tapped).
 const PIXEL_ID = '1876014350104973';   // from Meta Events Manager
 function pixelOn() {
@@ -805,13 +802,6 @@ let px = null;
 try { px = localStorage.getItem('pixel'); } catch {}
 root.dataset.px = px === 'no' ? 'off' : 'on';
 if (root.dataset.px === 'on') pixelOn();
-$$('[data-pixel-toggle]').forEach(b => b.addEventListener('click', () => {
-  const on = root.dataset.px === 'off';
-  root.dataset.px = on ? 'on' : 'off';
-  try { localStorage.setItem('pixel', on ? 'yes' : 'no'); } catch {}
-  if (!on) { if (window.fbq) fbq('consent', 'revoke'); }
-  else if (window.fbq) fbq('consent', 'grant'); else pixelOn();
-}));
 $$('a[href^="tel:"], a[href^="https://wa.me/"]').forEach(a => a.addEventListener('click', () => track('Contact')));
 
 // Video: nothing downloads until it is tapped
