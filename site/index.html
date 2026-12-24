@@ -332,7 +332,7 @@ details p{padding-bottom:20px;color:var(--soft)}
 .ask .lead a{color:var(--gold);white-space:nowrap}
 form{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}
 label.f,legend{font-weight:600;display:block;margin-bottom:8px;padding:0}
-input[type=text],input[type=tel],textarea{width:100%;border:1px solid #947a7f;border-radius:9px;padding:12px 14px;font:inherit;color:inherit;background:#fff}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;border:1px solid #947a7f;border-radius:9px;padding:12px 14px;font:inherit;color:inherit;background:#fff}
 textarea{min-height:84px;resize:vertical}
 fieldset{border:0;padding:0;min-width:0}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-top:8px;cursor:pointer}
@@ -636,6 +636,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <label class="f" for="phone"><span lang="en">Phone number</span><span lang="ms">Nombor telefon</span></label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="[+0-9 \-]{9,20}" required>
       </div>
+      <div>
+        <label class="f" for="age"><span lang="en">Your age</span><span lang="ms">Umur anda</span></label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="18" max="99" step="1" required>
+      </div>
       <fieldset>
         <legend><span lang="en">Your qualification</span><span lang="ms">Kelayakan anda</span></legend>
         <label class="opt"><input type="radio" name="route" value="degree" required><span><span lang="en">Bachelor's degree</span><span lang="ms">Ijazah sarjana muda</span></span></label>
@@ -760,9 +764,9 @@ $$('[data-route]').forEach(a => a.addEventListener('click', () => {
 }));
 
 const text = {
-  en: { hi: n => `Hi, I'm ${n}. I'd like to check if I qualify for the Modular MBA.`, r: 'My qualification', q: 'My question',
+  en: { hi: n => `Hi, I'm ${n}. I'd like to check if I qualify for the Modular MBA.`, a: 'My age', r: 'My qualification', q: 'My question',
         degree: "Bachelor's degree", apel: 'STPM, diploma, Diploma Kemahiran Malaysia (DKM), matriculation or equivalent', spm: 'SPM', 'no-spm': 'No SPM' },
-  ms: { hi: n => `Hai, saya ${n}. Saya ingin menyemak kelayakan untuk Modular MBA.`, r: 'Kelayakan saya', q: 'Soalan saya',
+  ms: { hi: n => `Hai, saya ${n}. Saya ingin menyemak kelayakan untuk Modular MBA.`, a: 'Umur saya', r: 'Kelayakan saya', q: 'Soalan saya',
         degree: 'Ijazah sarjana muda', apel: 'STPM, Diploma, Diploma Kemahiran Malaysia (DKM), Matrikulasi atau setaraf', spm: 'SPM', 'no-spm': 'Tiada SPM' }
 };
 // Where this visitor came from (?src=facebook-jan, utm_source, or the referring site).
@@ -784,7 +788,7 @@ $('#form').addEventListener('submit', e => {
     $('#name').setCustomValidity(root.lang === 'ms' ? 'Sila isi nama anda.' : 'Please enter your name.');
     return $('#name').reportValidity();
   }
-  const lines = [t.hi(name), `${t.r}: ${t[$('input[name=route]:checked').value]}`];
+  const lines = [t.hi(name), `${t.a}: ${$('#age').value}`, `${t.r}: ${t[$('input[name=route]:checked').value]}`];
   if (q) lines.push(`${t.q}: ${q}`);
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
   // Backup copy: saved in Netlify > Forms even if the visitor never presses send in WhatsApp
