@@ -659,7 +659,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="year">2026</span> Modular MBA</span><a href="https://wa.me/60108900437">WhatsApp +60 10-890 0437</a><span><span lang="en">Privacy:</span><span lang="ms">Privasi:</span> <button class="pxbtn" type="button" data-pixel-toggle><span class="px-on"><span lang="en">Turn off Meta Pixel</span><span lang="ms">Tutup Meta Pixel</span></span><span class="px-off"><span lang="en">Meta Pixel is off. Turn it back on</span><span lang="ms">Meta Pixel ditutup. Hidupkan semula</span></span></button></span></div></footer>
+<footer><div class="wrap"><span>© <span id="year">2026</span> Modular MBA</span><a href="https://wa.me/60108900437">WhatsApp +60 10-890 0437</a></div></footer>
 <div class="bar" id="bar"><a class="btn" href="#ask"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="en">Check if I qualify</span><span lang="ms">Semak kelayakan saya</span></a></div>
 
 <script>
@@ -788,7 +788,7 @@ $('#form').addEventListener('submit', e => {
   if (!window.open(url, '_blank')) location.href = url;   // popup blocked: open in this tab
 });
 
-// Meta Pixel: on by default, with a notice under the form and in the footer (PDPA notice and choice).
+// Meta Pixel: on by default, with a notice under the enquiry form (PDPA notice and choice).
 // "Turn off" is kept in this browser and stops the pixel; "turn back on" restarts it.
 // Events: PageView (every page), Lead (enquiry form sent), Contact (phone or WhatsApp link tapped).
 const PIXEL_ID = '1876014350104973';   // from Meta Events Manager
