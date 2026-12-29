@@ -792,7 +792,7 @@ $('#form').addEventListener('submit', e => {
 // Meta Pixel: on by default, with a notice under the enquiry form.
 // Visitors who said no to the old consent pop-up stay off.
 // Events: PageView (every page), Lead (enquiry form sent), Contact (phone or WhatsApp link tapped).
-const PIXEL_ID = '1876014350104973';   // from Meta Events Manager
+const PIXEL_ID = '1704413758011714';   // from Meta Events Manager
 function pixelOn() {
   if (window.fbq || !/^\d{15,16}$/.test(PIXEL_ID)) return;
   const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
